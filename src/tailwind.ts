@@ -1,8 +1,11 @@
-// Tailwind preset that maps the house tokens. Values point at the CSS custom properties,
-// so tokens.css (or base.css) must be loaded once in the app.
+// Tailwind 3 preset that maps the house tokens (v0.1 interface, kept in v0.2). Values point at
+// the CSS custom properties, so tokens.css (or base.css) must be loaded once in the app.
+// Tailwind 4 configures in CSS: use @kultura/house-kit/theme.css there instead.
 const colourNames = [
   "red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted",
   "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent",
+  // v0.2
+  "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait", "warning-text-aaa",
 ] as const;
 
 const fontSize = (size: string, lineHeight: string, extra: Record<string, string> = {}) =>

@@ -2,7 +2,7 @@
 k-card-viewer{display:block;position:relative;max-width:var(--k-cv-max,100%);margin-inline:auto;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 k-card-viewer:not(:defined)>img{display:block;width:100%;height:auto;border-radius:var(--k-radius-card,12px)}
 k-card-viewer[role="button"]{cursor:pointer}
-k-card-viewer:focus-visible{outline:3px solid var(--k-red-800,#B0182A);outline-offset:4px;border-radius:var(--k-radius-card,12px)}
+k-card-viewer:focus-visible{outline:3px solid var(--k-red-800,#A11A2A);outline-offset:4px;border-radius:var(--k-radius-card,12px)}
 .k-cv__stage{perspective:1000px}
 .k-cv__card{position:relative;transform-style:preserve-3d;
   transform:rotateX(var(--k-rx,0deg)) rotateY(calc(var(--k-ry,0deg) + var(--k-flip,0deg)));

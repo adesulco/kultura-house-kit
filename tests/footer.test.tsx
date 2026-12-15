@@ -9,11 +9,14 @@ import { FooterStrip } from "../react/index";
 defineFooterStrip();
 
 describe("ecosystem.json", () => {
-  it("is the v0.1 list in order", () => {
-    expect(ecosystem.map((l) => l.key)).toEqual(["kult", "kios", "fangir", "fancon", "floorpass", "gelar", "fanhub", "kultura"]);
+  it("is the v0.2 list in order, with Kultura Grading after Kultura Store", () => {
+    // Grading added in v0.2 (Ade, 15 December 2026, board Q5). v0.1.4 keeps the eight-product list.
+    expect(ecosystem.map((l) => l.key)).toEqual(["kult", "kios", "grading", "fangir", "fancon", "floorpass", "gelar", "fanhub", "kultura"]);
     for (const l of ecosystem) expect(l.href).toMatch(/^https:\/\//);
     // FanCon's domain since 9 November 2026; fancon.co.id only redirects there.
     expect(ecosystem.find((l) => l.key === "fancon")?.href).toBe("https://fancon.id");
+    // Moves to https://kioskultura.com/grading when grading's pages move there.
+    expect(ecosystem.find((l) => l.key === "grading")).toEqual({ key: "grading", label: "Kultura Grading", href: "https://grade.kioskultura.com" });
   });
 });
 
@@ -28,7 +31,7 @@ describe("footer model", () => {
   it("hides the current product's own link", () => {
     const keys = footerStripModel({ current: "gelar" }).links.map((l) => l.key);
     expect(keys).not.toContain("gelar");
-    expect(keys).toHaveLength(7);
+    expect(keys).toHaveLength(8);
   });
   it("prints the entity line", () => {
     expect(footerStripModel({ entity: " PT Kultura Digital Kreasi, Jakarta " }).entity).toBe("PT Kultura Digital Kreasi, Jakarta");
@@ -47,7 +50,7 @@ describe("<k-footer-strip>", () => {
     document.body.innerHTML = `<k-footer-strip current="kultura" entity="PT Kios Gemar Kreasi"></k-footer-strip>`;
     const el = document.querySelector("k-footer-strip") as KFooterStrip;
     expect(el.querySelector(".k-footer-strip__line")?.textContent).toBe("Bagian dari ekosistem Kultura");
-    expect(el.querySelectorAll("a")).toHaveLength(7);
+    expect(el.querySelectorAll("a")).toHaveLength(8);
     expect(el.querySelector(".k-footer-strip__entity")?.textContent).toBe("PT Kios Gemar Kreasi");
     expect(el.classList.contains("k-footer-strip")).toBe(true);
   });
@@ -75,6 +78,22 @@ describe("React <FooterStrip>", () => {
     expect(parse(react).innerHTML).toBe(parse(renderFooterStripHTML(opts)).innerHTML);
     expect(parse(react).getAttribute("class")).toBe("k-footer-strip");
     expect(parse(react).getAttribute("current")).toBe("kultura");
+  });
+});
+
+describe("strip band (Q-HK-9)", () => {
+  it("prints band=\"bone\" only for the bone band", () => {
+    expect(renderFooterStripHTML({ band: "bone" })).toMatch(/^<k-footer-strip class="k-footer-strip"[^>]* band="bone">/);
+    expect(renderFooterStripHTML({ band: " Bone " })).toContain(`band="bone"`);
+    expect(renderFooterStripHTML({})).not.toContain("band=");
+    expect(renderFooterStripHTML({ band: "red" })).not.toContain("band=");
+  });
+  it("React passes the band through and keeps the same inner markup", () => {
+    const parse = (s: string) => new DOMParser().parseFromString(s, "text/html").querySelector("k-footer-strip")!;
+    const react = parse(renderToStaticMarkup(<FooterStrip current="kios" band="bone" />));
+    expect(react.getAttribute("band")).toBe("bone");
+    expect(react.innerHTML).toBe(parse(renderFooterStripHTML({ current: "kios", band: "bone" })).innerHTML);
+    expect(parse(renderToStaticMarkup(<FooterStrip />)).hasAttribute("band")).toBe(false);
   });
 });
 
@@ -113,6 +132,39 @@ describe("footer strip contrast and grid", () => {
       // WCAG large text: 24 px, or 18.66 px (14 pt) and bold.
       expect(px >= 24 || (px >= 18.66 && weight >= 700), sel).toBe(true);
     }
+  });
+
+  it("keeps the signal red default and puts the bone band on bone with ink (Q-HK-9)", async () => {
+    const { css, readStyles, contrastRatio } = await load();
+    const { tokens } = await import("../src/tokens");
+    const { AA_TEXT } = await import("../src/contrast");
+    // Fails the test, with a message, if an element or a declared value is missing.
+    function present<T>(value: T | null | undefined, what: string): T {
+      expect(value, what).toBeDefined();
+      expect(value, what).not.toBeNull();
+      if (value === null || value === undefined) throw new Error(`missing: ${what}`);
+      return value;
+    }
+    const colours = (el: Element): [string, string] => {
+      const read = readStyles(el, css);
+      return [present(read("--k-strip-bg"), "--k-strip-bg").toUpperCase(), present(read("--k-strip-fg"), "--k-strip-fg").toUpperCase()];
+    };
+    document.body.innerHTML = `${renderFooterStripHTML({})}<div data-k-strip-band="bone">${renderFooterStripHTML({})}</div>${renderFooterStripHTML({ band: "bone" })}`;
+    const strips = Array.from(document.querySelectorAll("k-footer-strip"));
+    expect(strips).toHaveLength(3);
+    const plain = present(strips[0], "default strip");
+    const viaAncestor = present(strips[1], "strip under data-k-strip-band");
+    const viaAttr = present(strips[2], "strip with band=bone");
+    expect(colours(plain)).toEqual([tokens.signal, "#FFFFFF"]);
+    for (const el of [viaAncestor, viaAttr]) {
+      const [bg, fg] = colours(el);
+      expect([bg, fg]).toEqual([tokens.bone, tokens.ink]);
+      // Ink on bone passes body-text contrast, so body sizes are allowed on this band.
+      expect(contrastRatio(bg, fg)).toBeGreaterThanOrEqual(AA_TEXT);
+    }
+    // Class-only hosts (the React output before upgrade, or a vendored <footer class>) take the ancestor hook too.
+    document.body.innerHTML = `<div data-k-strip-band="bone"><footer class="k-footer-strip"></footer></div>`;
+    expect(colours(present(document.querySelector("footer"), "class-only footer host"))).toEqual([tokens.bone, tokens.ink]);
   });
 
   it("takes the site's container through --k-strip-max and --k-strip-pad", async () => {

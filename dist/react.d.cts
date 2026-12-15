@@ -36,13 +36,16 @@ interface FooterStripProps {
     current?: string;
     entity?: string;
     lang?: "id" | "en";
+    /** "bone" for store and grading (Q-HK-9). Default: signal red. */
+    band?: "bone";
     className?: string;
 }
-declare function FooterStrip({ current, entity, lang, className }: FooterStripProps): react.ReactElement<{
+declare function FooterStrip({ current, entity, lang, band, className }: FooterStripProps): react.ReactElement<{
     class: string;
     current: string | undefined;
     entity: string | undefined;
     lang: "id" | "en";
+    band: "bone" | undefined;
 }, string | react.JSXElementConstructor<any>>;
 interface CardViewerProps extends CardViewerMarkupOptions {
     className?: string;

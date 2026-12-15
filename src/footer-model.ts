@@ -15,6 +15,15 @@ export interface FooterStripOptions {
   entity?: string | null;
   /** "id" (default) or "en". */
   lang?: string | null;
+  /** "bone" puts the strip on bone with ink text (store and grading, Q-HK-9). Default: signal red. */
+  band?: string | null;
+}
+
+/** Strip bands other than the signal red default. */
+export type FooterStripBand = "bone";
+
+export function normaliseBand(band: string | null | undefined): FooterStripBand | null {
+  return band?.trim().toLowerCase() === "bone" ? "bone" : null;
 }
 
 export interface FooterStripModel {
@@ -74,6 +83,7 @@ export function renderFooterStripHTML(opts: FooterStripOptions = {}): string {
     `lang="${model.lang}"`,
     opts.current ? `current="${escapeHtml(opts.current)}"` : "",
     model.entity ? `entity="${escapeHtml(model.entity)}"` : "",
+    normaliseBand(opts.band) ? `band="${normaliseBand(opts.band)}"` : "",
   ].filter(Boolean).join(" ");
   return `<k-footer-strip class="k-footer-strip" ${attrs}>${renderFooterStripInner(model)}</k-footer-strip>`;
 }

@@ -1,6 +1,6 @@
 {
   "name": "@kultura/house-kit",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "private": true,
   "description": "Shared colours, type, buttons, footer strip, motion rules, performance check and card viewer for Kultura Digital sites.",
   "license": "UNLICENSED",
@@ -32,6 +32,8 @@
     "./base.css": "./dist/base.css",
     "./footer.css": "./dist/footer.css",
     "./motion.css": "./dist/motion.css",
+    "./theme.css": "./dist/theme.css",
+    "./nuxt-ui.css": "./dist/nuxt-ui.css",
     "./tailwind": {
       "import": {
         "types": "./dist/tailwind.d.ts",
@@ -65,11 +67,13 @@
     "./ecosystem.json": "./dist/ecosystem.json",
     "./kultura-house-kit.css": "./dist/kultura-house-kit.css",
     "./kultura-house-kit.js": "./dist/kultura-house-kit.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./check-retired-colours.mjs": "./scripts/check-retired-colours.mjs"
   },
   "files": [
     "dist",
     "scripts/lighthouse-mobile.mjs",
+    "scripts/check-retired-colours.mjs",
     "README.md"
   ],
   "sideEffects": [
@@ -86,7 +90,8 @@
     "test:e2e": "playwright test",
     "matrix": "node scripts/button-matrix.mjs",
     "check:naming": "node scripts/naming-guard.mjs",
-    "check:dist": "pnpm build && git diff --exit-code -- dist && test -z \"$(git status --porcelain -- dist)\" || (git status --short -- dist; exit 1)"
+    "check:dist": "pnpm build && git diff --exit-code -- dist src/css && test -z \"$(git status --porcelain -- dist src/css)\" || (git status --short -- dist src/css; exit 1)",
+    "check:retired": "node scripts/check-retired-colours.mjs"
   },
   "peerDependencies": {
     "react": ">=18"
@@ -116,5 +121,11 @@
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.1.0",
     "yaml": "^2.9.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@7": "^7.1.2",
+      "ws@8": "^8.23.2"
+    }
   }
 }

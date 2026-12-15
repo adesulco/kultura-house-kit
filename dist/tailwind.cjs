@@ -14,7 +14,18 @@ var colourNames = [
   "green",
   "green-tint",
   "accent",
-  "on-accent"
+  "on-accent",
+  // v0.2
+  "card",
+  "bone",
+  "ink-quiet",
+  "action",
+  "action-press",
+  "signal",
+  "field-border",
+  "good",
+  "wait",
+  "warning-text-aaa"
 ];
 var fontSize = (size, lineHeight, extra = {}) => [size, { lineHeight, ...extra }];
 var houseKitPreset = {

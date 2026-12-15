@@ -2,7 +2,7 @@
 // Custom elements take `class` (React 18 does not map className on them).
 import { createElement, useEffect, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { buttonClass, type ButtonShape, type ButtonSize, type ButtonVariant } from "../src/button";
-import { footerStripModel } from "../src/footer-model";
+import { footerStripModel, normaliseBand } from "../src/footer-model";
 import { cardViewerHostAttributes, type CardViewerMarkupOptions } from "../src/card-viewer-markup";
 import { parseKind } from "../src/elements/card-viewer-logic";
 import { defineElements } from "../src/elements/define";
@@ -11,14 +11,16 @@ export interface FooterStripProps {
   current?: string;
   entity?: string;
   lang?: "id" | "en";
+  /** "bone" for store and grading (Q-HK-9). Default: signal red. */
+  band?: "bone";
   className?: string;
 }
 
-export function FooterStrip({ current, entity, lang = "id", className }: FooterStripProps) {
+export function FooterStrip({ current, entity, lang = "id", band, className }: FooterStripProps) {
   const m = footerStripModel({ current, entity, lang });
   return createElement(
     "k-footer-strip",
-    { class: ["k-footer-strip", className].filter(Boolean).join(" "), current, entity: m.entity ?? undefined, lang: m.lang },
+    { class: ["k-footer-strip", className].filter(Boolean).join(" "), current, entity: m.entity ?? undefined, lang: m.lang, band: normaliseBand(band) ?? undefined },
     <div className="k-footer-strip__inner">
       <p className="k-footer-strip__line">{m.line}</p>
       <nav className="k-footer-strip__nav" aria-label={m.navLabel}>
