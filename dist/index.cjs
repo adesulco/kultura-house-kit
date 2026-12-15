@@ -204,7 +204,7 @@ var definitions = {
   ink: { value: R2.ink, group: "colour", use: "text, icons, secondary buttons" },
   "ink-quiet": { value: R2.quiet, group: "colour", use: "meta text and captions" },
   action: { value: R2.action, group: "colour", use: "the one primary button, links in running text, sale price" },
-  "action-press": { value: ACTION_PRESS, group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", provisional: "Q-HK-1" },
+  "action-press": { value: ACTION_PRESS, group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", decided: "Ade, 15 December 2026 (Q-HK-1, shell board approval)" },
   signal: { value: "#ED3341", group: "colour", use: "wordmark and graphic marks only, never text" },
   line: { value: R2.line, group: "colour", use: "dividers only (decorative)" },
   "field-border": { value: R2.field, group: "colour", use: "inputs and checkboxes (3:1)" },
@@ -237,8 +237,28 @@ var definitions = {
   "text-caption": { value: "13px", group: "type", use: "phone scale: caption" },
   "text-floor-phone": { value: "13px", group: "type", use: "nothing smaller on a phone" },
   "text-floor-desktop": { value: "12px", group: "type", use: "nothing smaller on desktop" },
-  "tracking-display": { value: "-0.01em", group: "type", use: "display sizes" },
-  "tracking-label": { value: "0.01em", group: "type", use: "labels" },
+  "tracking-display": { value: "-0.01em", group: "type", use: "28 px and above; none below except labels" },
+  "tracking-label": { value: "0.01em", group: "type", use: "labels: 15 px at weight 500 or more" },
+  // Desktop scale, size and line height (Q-HK-8). Phone keeps the scale above.
+  "text-desktop-display": { value: "40px", group: "type", use: "desktop: display", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-display": { value: "46px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-title": { value: "34px", group: "type", use: "desktop: title", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-title": { value: "40px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-section": { value: "28px", group: "type", use: "desktop: section", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-section": { value: "34px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-subsection": { value: "22px", group: "type", use: "desktop: subsection", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-subsection": { value: "28px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-lead": { value: "20px", group: "type", use: "desktop: lead", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-lead": { value: "26px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-body": { value: "17px", group: "type", use: "desktop: body", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-body": { value: "24px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-label": { value: "15px", group: "type", use: "desktop: label", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-label": { value: "20px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "text-desktop-caption": { value: "13px", group: "type", use: "desktop: caption", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "leading-desktop-caption": { value: "18px", group: "type", use: "", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "weight-head": { value: "600", group: "type", use: "heads", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "weight-body": { value: "400", group: "type", use: "body and lead", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
+  "weight-label": { value: "500", group: "type", use: "labels", decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)" },
   // Sizes from the direction doc.
   "header-h": { value: "56px", group: "size", use: "shell header" },
   target: { value: "44px", group: "size", use: "smallest hit area" },
@@ -468,6 +488,7 @@ var TW_NAMESPACE = {
     if (n === "mono") return "--font-k-mono";
     if (n.startsWith("text-") && !n.startsWith("text-floor")) return `--text-k-${n.slice(5)}`;
     if (n.startsWith("tracking-")) return `--tracking-k-${n.slice(9)}`;
+    if (n.startsWith("weight-")) return `--font-weight-k-${n.slice(7)}`;
     return null;
   },
   radius: (n) => `--radius-k-${n.slice("radius-".length)}`,
@@ -487,8 +508,9 @@ function emitTailwindTheme() {
     const key = TW_NAMESPACE[d.group]?.(name);
     if (!key) continue;
     lines.push(`  ${key}:var(--k-${name});`);
-    if (name === "text-display") lines.push(`  ${key}--letter-spacing:var(--k-tracking-display);`);
-    if (name === "text-label") lines.push(`  ${key}--letter-spacing:var(--k-tracking-label);`);
+    if (name.startsWith("text-desktop-")) lines.push(`  ${key}--line-height:var(--k-leading-desktop-${name.slice(13)});`);
+    if (name.startsWith("text-") && parseInt(d.value, 10) >= 28) lines.push(`  ${key}--letter-spacing:var(--k-tracking-display);`);
+    if (name === "text-label" || name === "text-desktop-label") lines.push(`  ${key}--letter-spacing:var(--k-tracking-label);`);
   }
   lines.push("  --color-k-accent:var(--k-accent);");
   lines.push("  --color-k-on-accent:var(--k-on-accent);");

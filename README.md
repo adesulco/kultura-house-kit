@@ -66,7 +66,7 @@ v0.2 tokens come from one source, `src/tokens.ts`, which the build writes out th
 | `--k-ink` | `#151716` | Text, icons, secondary buttons | 16.4:1 on paper |
 | `--k-ink-quiet` | `#5F5E5A` | Meta text, captions | 5.9:1 on paper, 5.4:1 on bone |
 | `--k-action` | `#C21F32` | The one primary button, links in running text, sale price | 5.9:1 white on it; 5.4:1 on paper |
-| `--k-action-press` | `#A11A2A` | Pressed action fill, focus ring. PROVISIONAL (Q-HK-1); the board canvas calls it action-red-pressed | 7.8:1 white on it |
+| `--k-action-press` | `#A11A2A` | Pressed action fill, focus ring (Ade, 15 December 2026, shell board approval; the board calls it action-red-pressed) | 7.8:1 white on it |
 | `--k-signal` | `#ED3341` | Wordmark and graphic marks only, never text | 4.1:1 on white: too low for text |
 | `--k-line` | `#D6D1C4` | Dividers only | Decorative |
 | `--k-field-border` | `#857F73` | Inputs and checkboxes | 3.6:1 on paper |
@@ -79,7 +79,7 @@ Good and wait text fall under 4.5:1 on bone, so status words sit on paper, card 
 
 **v0.1 names** are kept and point at the v0.2 colours: `--k-red-500` is signal, `--k-red-700` action, `--k-red-800` action-press, `--k-surface` bone, `--k-muted` ink-quiet, `--k-amber-text` wait, `--k-green` good. `--k-ink`, `--k-paper` and `--k-line` keep their names with the new values.
 
-**Type**: `--k-font` Outfit for everything; `--k-mono` JetBrains Mono for cert and order numbers only; `--k-num-price` (`tabular-nums`) for prices. Phone scale `--k-text-display` / `-title` / `-section` / `-body` / `-label` / `-caption`: 34 / 28 / 22 / 17 / 15 / 13 px. Floor 13 px on phones, 12 px on desktop. Tracking `--k-tracking-display` -0.01em (display only), `--k-tracking-label` +0.01em. There is no desktop scale yet (Q-HK-8).
+**Type**: `--k-font` Outfit for everything; `--k-mono` JetBrains Mono for cert and order numbers only; `--k-num-price` (`tabular-nums`) for prices. Phone scale `--k-text-display` / `-title` / `-section` / `-body` / `-label` / `-caption`: 34 / 28 / 22 / 17 / 15 / 13 px. Floor 13 px on phones, 12 px on desktop. Tracking `--k-tracking-display` -0.01em (display only), `--k-tracking-label` +0.01em. Desktop scale (Q-HK-8, from the approved 1440 boards), size/line height: `--k-text-desktop-display` 40/46, `-title` 34/40, `-section` 28/34, `-subsection` 22/28, `-lead` 20/26, `-body` 17/24, `-label` 15/20, `-caption` 13/18, with `--k-leading-desktop-*`. Weights `--k-weight-head` 600, `--k-weight-body` 400 (body and lead), `--k-weight-label` 500. Tracking -0.01em at 28 px and above, +0.01em on 15 px labels at weight 500 or more, none elsewhere; the Tailwind 4 theme applies it per size.
 
 **Sizes**: `--k-header-h` 56 px, `--k-target` 44 px, `--k-btn-primary-h-phone` 48 px, `--k-btn-primary-h` 44 px. **Radius** (v0.1): `--k-radius-pill` 9999px for buttons, `-console` 8px, `-card` 12px. **Spacing** `--k-space-1` to `-8`: 4, 8, 12, 16, 24, 32, 48, 64 px. **Layers**: `--k-layer-raised` 10 (sticky action bar), `-header` 20, `-tabbar` 30, `-sheet` 40, `-toast` 50. Both decided by the main session on 15 December 2026 (Q-HK-2, Q-HK-3).
 
@@ -129,7 +129,7 @@ export default defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, g
 
 nuxt-ui.css sets Nuxt UI's semantic variables (`--ui-primary` to action red, `--ui-text` to ink, `--ui-text-muted` to quiet ink, `--ui-bg`, `--ui-border` and the rest) to the kit tokens. It also sets `--ui-color-primary-*` and `--ui-color-neutral-*` to the kit scales, and `nuxtUiAppConfig` names them (`k-action`, `k-neutral`) for primary, neutral, secondary, error and info (Q-HK-5); success and warning keep Tailwind's green and amber scales. Errors use ink, never red, and a failed state is a text label in ink with no colour of its own (Q-HK-6). Pages are paper with white cards and a 4 px radius (Q-HK-7).
 
-PROVISIONAL marks a value that was not decided; its question is in `STATUS.md`. In v0.2 only `--k-action-press` (Q-HK-1) is PROVISIONAL; Q-HK-8 (desktop type) and Q-HK-9 (footer strip band) are open and ship no value. Values settled after the direction doc carry "decided by" and the decision in `tokens.css`.
+PROVISIONAL marks a value that was not decided; its question is in `STATUS.md`. v0.2 ships none. Q-HK-9 (footer strip band) is open and ships no new value. Values settled after the direction doc carry "decided by" and the decision in `tokens.css`.
 
 ## Type scale
 

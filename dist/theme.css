@@ -11,7 +11,7 @@
   --k-ink:#151716; /* text, icons, secondary buttons */
   --k-ink-quiet:#5F5E5A; /* meta text and captions */
   --k-action:#C21F32; /* the one primary button, links in running text, sale price */
-  --k-action-press:#A11A2A; /* pressed action red (board canvas name: action-red-pressed), focus ring; PROVISIONAL Q-HK-1 */
+  --k-action-press:#A11A2A; /* pressed action red (board canvas name: action-red-pressed), focus ring; decided by Ade, 15 December 2026 (Q-HK-1, shell board approval) */
   --k-signal:#ED3341; /* wordmark and graphic marks only, never text */
   --k-line:#D6D1C4; /* dividers only (decorative) */
   --k-field-border:#857F73; /* inputs and checkboxes (3:1) */
@@ -64,8 +64,27 @@
   --k-text-caption:13px; /* phone scale: caption */
   --k-text-floor-phone:13px; /* nothing smaller on a phone */
   --k-text-floor-desktop:12px; /* nothing smaller on desktop */
-  --k-tracking-display:-0.01em; /* display sizes */
-  --k-tracking-label:0.01em; /* labels */
+  --k-tracking-display:-0.01em; /* 28 px and above; none below except labels */
+  --k-tracking-label:0.01em; /* labels: 15 px at weight 500 or more */
+  --k-text-desktop-display:40px; /* desktop: display; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-display:46px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-title:34px; /* desktop: title; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-title:40px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-section:28px; /* desktop: section; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-section:34px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-subsection:22px; /* desktop: subsection; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-subsection:28px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-lead:20px; /* desktop: lead; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-lead:26px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-body:17px; /* desktop: body; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-body:24px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-label:15px; /* desktop: label; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-label:20px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-text-desktop-caption:13px; /* desktop: caption; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-leading-desktop-caption:18px; /* decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-weight-head:600; /* heads; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-weight-body:400; /* body and lead; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
+  --k-weight-label:500; /* labels; decided by main session, 15 December 2026 (Q-HK-8, approved 1440 boards) */
   /* sizes */
   --k-header-h:56px; /* shell header */
   --k-target:44px; /* smallest hit area */
@@ -184,6 +203,7 @@
   --text-k-display:var(--k-text-display);
   --text-k-display--letter-spacing:var(--k-tracking-display);
   --text-k-title:var(--k-text-title);
+  --text-k-title--letter-spacing:var(--k-tracking-display);
   --text-k-section:var(--k-text-section);
   --text-k-body:var(--k-text-body);
   --text-k-label:var(--k-text-label);
@@ -191,6 +211,29 @@
   --text-k-caption:var(--k-text-caption);
   --tracking-k-display:var(--k-tracking-display);
   --tracking-k-label:var(--k-tracking-label);
+  --text-k-desktop-display:var(--k-text-desktop-display);
+  --text-k-desktop-display--line-height:var(--k-leading-desktop-display);
+  --text-k-desktop-display--letter-spacing:var(--k-tracking-display);
+  --text-k-desktop-title:var(--k-text-desktop-title);
+  --text-k-desktop-title--line-height:var(--k-leading-desktop-title);
+  --text-k-desktop-title--letter-spacing:var(--k-tracking-display);
+  --text-k-desktop-section:var(--k-text-desktop-section);
+  --text-k-desktop-section--line-height:var(--k-leading-desktop-section);
+  --text-k-desktop-section--letter-spacing:var(--k-tracking-display);
+  --text-k-desktop-subsection:var(--k-text-desktop-subsection);
+  --text-k-desktop-subsection--line-height:var(--k-leading-desktop-subsection);
+  --text-k-desktop-lead:var(--k-text-desktop-lead);
+  --text-k-desktop-lead--line-height:var(--k-leading-desktop-lead);
+  --text-k-desktop-body:var(--k-text-desktop-body);
+  --text-k-desktop-body--line-height:var(--k-leading-desktop-body);
+  --text-k-desktop-label:var(--k-text-desktop-label);
+  --text-k-desktop-label--line-height:var(--k-leading-desktop-label);
+  --text-k-desktop-label--letter-spacing:var(--k-tracking-label);
+  --text-k-desktop-caption:var(--k-text-desktop-caption);
+  --text-k-desktop-caption--line-height:var(--k-leading-desktop-caption);
+  --font-weight-k-head:var(--k-weight-head);
+  --font-weight-k-body:var(--k-weight-body);
+  --font-weight-k-label:var(--k-weight-label);
   --spacing-k-header-h:var(--k-header-h);
   --spacing-k-target:var(--k-target);
   --spacing-k-btn-primary-h-phone:var(--k-btn-primary-h-phone);

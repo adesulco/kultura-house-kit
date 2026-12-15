@@ -120,12 +120,126 @@ declare const definitions: {
     readonly "tracking-display": {
         readonly value: "-0.01em";
         readonly group: "type";
-        readonly use: "display sizes";
+        readonly use: "28 px and above; none below except labels";
     };
     readonly "tracking-label": {
         readonly value: "0.01em";
         readonly group: "type";
+        readonly use: "labels: 15 px at weight 500 or more";
+    };
+    readonly "text-desktop-display": {
+        readonly value: "40px";
+        readonly group: "type";
+        readonly use: "desktop: display";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-display": {
+        readonly value: "46px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-title": {
+        readonly value: "34px";
+        readonly group: "type";
+        readonly use: "desktop: title";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-title": {
+        readonly value: "40px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-section": {
+        readonly value: "28px";
+        readonly group: "type";
+        readonly use: "desktop: section";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-section": {
+        readonly value: "34px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-subsection": {
+        readonly value: "22px";
+        readonly group: "type";
+        readonly use: "desktop: subsection";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-subsection": {
+        readonly value: "28px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-lead": {
+        readonly value: "20px";
+        readonly group: "type";
+        readonly use: "desktop: lead";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-lead": {
+        readonly value: "26px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-body": {
+        readonly value: "17px";
+        readonly group: "type";
+        readonly use: "desktop: body";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-body": {
+        readonly value: "24px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-label": {
+        readonly value: "15px";
+        readonly group: "type";
+        readonly use: "desktop: label";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-label": {
+        readonly value: "20px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "text-desktop-caption": {
+        readonly value: "13px";
+        readonly group: "type";
+        readonly use: "desktop: caption";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "leading-desktop-caption": {
+        readonly value: "18px";
+        readonly group: "type";
+        readonly use: "";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "weight-head": {
+        readonly value: "600";
+        readonly group: "type";
+        readonly use: "heads";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "weight-body": {
+        readonly value: "400";
+        readonly group: "type";
+        readonly use: "body and lead";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
+    };
+    readonly "weight-label": {
+        readonly value: "500";
+        readonly group: "type";
         readonly use: "labels";
+        readonly decided: "main session, 15 December 2026 (Q-HK-8, approved 1440 boards)";
     };
     readonly "header-h": {
         readonly value: "56px";
@@ -397,7 +511,7 @@ declare const definitions: {
         readonly value: "#A11A2A";
         readonly group: "colour";
         readonly use: "pressed action red (board canvas name: action-red-pressed), focus ring";
-        readonly provisional: "Q-HK-1";
+        readonly decided: "Ade, 15 December 2026 (Q-HK-1, shell board approval)";
     };
     readonly signal: {
         readonly value: "#ED3341";

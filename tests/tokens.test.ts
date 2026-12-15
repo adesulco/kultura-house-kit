@@ -147,8 +147,9 @@ describe("PROVISIONAL values", () => {
     ...Object.values(nuxtUiVariables).flatMap((v) => (v.provisional ? [v.provisional] : [])),
   ]);
 
-  it("are only the questions still open for Ade", () => {
-    expect([...ids].sort()).toEqual(["Q-HK-1"]);
+  it("are none left in v0.2: Q-HK-9 is open but ships no value", () => {
+    expect([...ids]).toEqual([]);
+    expect(css).not.toContain("PROVISIONAL Q-HK");
   });
 
   it("are marked in the emitted files", () => {
@@ -156,7 +157,6 @@ describe("PROVISIONAL values", () => {
   });
 
   it("each have a question filed in STATUS.md", () => {
-    expect(ids.size).toBeGreaterThan(0);
     for (const id of ids) expect(status, id).toMatch(new RegExp(`\\*\\*${id}\\*\\*`));
   });
 });
@@ -177,6 +177,34 @@ describe("values the main session decided on 15 December 2026", () => {
     for (const v of ["--ui-error", "--ui-info"]) expect(nuxtUiVariables[v]!.decided, v).toBe(decided("Q-HK-6"));
     for (const v of ["--ui-bg", "--ui-radius"]) expect(nuxtUiVariables[v]!.decided, v).toBe(decided("Q-HK-7"));
     expect(nuxtUiAppConfigDecision).toBe(decided("Q-HK-5"));
+  });
+
+  it("settles pressed action red by Ade's shell board approval (Q-HK-1)", () => {
+    expect(tokens["action-press"]).toBe("#A11A2A");
+    expect(tokenDefinitions["action-press"].decided).toBe("Ade, 15 December 2026 (Q-HK-1, shell board approval)");
+    expect(tokenDefinitions["action-press"].provisional).toBeUndefined();
+  });
+
+  it("carries the desktop type scale of the approved boards and keeps the phone scale (Q-HK-8)", () => {
+    const desktop = ["display", "title", "section", "subsection", "lead", "body", "label", "caption"].map(
+      (s) => `${tokens[`text-desktop-${s}` as TokenName]}/${tokens[`leading-desktop-${s}` as TokenName]}`,
+    );
+    expect(desktop).toEqual(["40px/46px", "34px/40px", "28px/34px", "22px/28px", "20px/26px", "17px/24px", "15px/20px", "13px/18px"]);
+    expect([tokens["weight-head"], tokens["weight-body"], tokens["weight-label"]]).toEqual(["600", "400", "500"]);
+    expect(tokens["text-floor-desktop"]).toBe("12px");
+    expect(["display", "title", "section", "body", "label", "caption"].map((s) => tokens[`text-${s}` as TokenName])).toEqual(["34px", "28px", "22px", "17px", "15px", "13px"]);
+    for (const s of ["display", "title", "section", "subsection", "lead", "body", "label", "caption"]) {
+      expect(tokenDefinitions[`text-desktop-${s}` as TokenName].decided, s).toBe("main session, 15 December 2026 (Q-HK-8, approved 1440 boards)");
+    }
+  });
+
+  it("tracks -0.01em at 28 px and above, +0.01em on labels, and nothing else (Q-HK-8)", () => {
+    const theme = readFileSync("src/css/theme.css", "utf8");
+    const tracked = Array.from(theme.matchAll(/--text-(k-[\w-]+)--letter-spacing:var\(--k-tracking-(\w+)\)/g), (m) => `${m[1]} ${m[2]}`);
+    expect(tracked.sort()).toEqual([
+      "k-desktop-display display", "k-desktop-label label", "k-desktop-section display", "k-desktop-title display",
+      "k-display display", "k-label label", "k-title display",
+    ]);
   });
 
   it("anchors the action red scale on the R2 colours (Q-HK-5)", () => {

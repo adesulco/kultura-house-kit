@@ -72,6 +72,7 @@ const TW_NAMESPACE: Partial<Record<TokenGroup, (name: string) => string | null>>
     if (n === "mono") return "--font-k-mono";
     if (n.startsWith("text-") && !n.startsWith("text-floor")) return `--text-k-${n.slice(5)}`;
     if (n.startsWith("tracking-")) return `--tracking-k-${n.slice(9)}`;
+    if (n.startsWith("weight-")) return `--font-weight-k-${n.slice(7)}`;
     return null;
   },
   radius: (n) => `--radius-k-${n.slice("radius-".length)}`,
@@ -93,8 +94,10 @@ export function emitTailwindTheme(): string {
     const key = TW_NAMESPACE[d.group]?.(name);
     if (!key) continue;
     lines.push(`  ${key}:var(--k-${name});`);
-    if (name === "text-display") lines.push(`  ${key}--letter-spacing:var(--k-tracking-display);`);
-    if (name === "text-label") lines.push(`  ${key}--letter-spacing:var(--k-tracking-label);`);
+    if (name.startsWith("text-desktop-")) lines.push(`  ${key}--line-height:var(--k-leading-desktop-${name.slice(13)});`);
+    // Tracking: -0.01em at 28 px and above, +0.01em on labels (15 px, weight 500), none elsewhere.
+    if (name.startsWith("text-") && parseInt(d.value, 10) >= 28) lines.push(`  ${key}--letter-spacing:var(--k-tracking-display);`);
+    if (name === "text-label" || name === "text-desktop-label") lines.push(`  ${key}--letter-spacing:var(--k-tracking-label);`);
   }
   lines.push("  --color-k-accent:var(--k-accent);");
   lines.push("  --color-k-on-accent:var(--k-on-accent);");
