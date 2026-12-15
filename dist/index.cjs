@@ -28,6 +28,8 @@ __export(src_exports, {
   KIT_VERSION: () => KIT_VERSION,
   PROSE_FILE: () => PROSE_FILE,
   RETIRED_COLOURS: () => RETIRED_COLOURS,
+  SHADES: () => SHADES,
+  actionScale: () => actionScale,
   buttonClass: () => buttonClass,
   cardViewerHostAttributes: () => cardViewerHostAttributes,
   contrastPairs: () => contrastPairs,
@@ -41,10 +43,13 @@ __export(src_exports, {
   hexToRgb: () => hexToRgb,
   houseKitPreset: () => tailwind_default,
   legacyColourMap: () => legacyColourMap,
+  mix: () => mix,
+  neutralScale: () => neutralScale,
   normaliseLang: () => normaliseLang,
   notForText: () => notForText,
   nuxtUiAppConfig: () => nuxtUiAppConfig,
-  nuxtUiAppConfigProvisional: () => nuxtUiAppConfigProvisional,
+  nuxtUiAppConfigDecision: () => nuxtUiAppConfigDecision,
+  nuxtUiPageBackground: () => nuxtUiPageBackground,
   nuxtUiVariables: () => nuxtUiVariables,
   productPresets: () => productPresets,
   provisionalTokens: () => provisionalTokens,
@@ -100,6 +105,74 @@ function findRetiredColours(text, opts = {}) {
   return findings;
 }
 
+// src/scale.ts
+var toLinear = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+var toGamma = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+function hexToLinear(hex) {
+  const h = hex.replace("#", "");
+  return [0, 2, 4].map((i) => toLinear(parseInt(h.slice(i, i + 2), 16) / 255));
+}
+function linearToHex(rgb) {
+  return "#" + rgb.map((c) => Math.round(Math.min(1, Math.max(0, toGamma(c))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function toOklab([r, g, b]) {
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  ];
+}
+function fromOklab([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s
+  ];
+}
+function mix(from, to, t) {
+  const a = toOklab(hexToLinear(from));
+  const b = toOklab(hexToLinear(to));
+  return linearToHex(fromOklab([0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t)));
+}
+var SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+function actionScale(action, press, ink) {
+  const w = "#FFFFFF";
+  return {
+    "50": mix(action, w, 0.94),
+    "100": mix(action, w, 0.88),
+    "200": mix(action, w, 0.74),
+    "300": mix(action, w, 0.56),
+    "400": mix(action, w, 0.36),
+    "500": mix(action, w, 0.16),
+    "600": action,
+    "700": press,
+    "800": mix(press, ink, 0.3),
+    "900": mix(press, ink, 0.55),
+    "950": mix(press, ink, 0.78)
+  };
+}
+function neutralScale(c) {
+  return {
+    "50": c.paper,
+    "100": c.bone,
+    "200": c.line,
+    "300": mix(c.line, c.field, 0.5),
+    "400": c.field,
+    "500": mix(c.field, c.quiet, 0.5),
+    "600": c.quiet,
+    "700": mix(c.quiet, c.ink, 0.4),
+    "800": mix(c.quiet, c.ink, 0.7),
+    "900": c.ink,
+    "950": mix(c.ink, "#000000", 0.4)
+  };
+}
+
 // src/tokens.ts
 var KIT_VERSION = "0.2.0";
 var springOpen = (() => {
@@ -113,18 +186,28 @@ var springOpen = (() => {
   }
   return `linear(${points.join(", ")})`;
 })();
+var R2 = { paper: "#F7F4F0", bone: "#EDE9DE", ink: "#151716", quiet: "#5F5E5A", action: "#C21F32", line: "#D6D1C4", field: "#857F73" };
+var ACTION_PRESS = "#A11A2A";
+var Q5 = "main session, 15 December 2026 (Q-HK-5)";
+function scaleDefs(prefix, values, use) {
+  return Object.fromEntries(SHADES.map((sh) => [`${prefix}-${sh}`, { value: values[sh], group: "scale", use: sh === SHADES[0] ? use : "", decided: Q5 }]));
+}
+var scales = {
+  ...scaleDefs("action", actionScale(R2.action, ACTION_PRESS, R2.ink), "action red scale: 600 is action, 700 action-press"),
+  ...scaleDefs("neutral", neutralScale(R2), "warm neutral scale: 50 paper, 100 bone, 200 line, 400 field border, 600 quiet ink, 900 ink")
+};
 var definitions = {
   // Colour. Ade, 15 December 2026 (R2).
-  paper: { value: "#F7F4F0", group: "colour", use: "page background" },
+  paper: { value: R2.paper, group: "colour", use: "page background" },
   card: { value: "#FFFFFF", group: "colour", use: "tiles, sheets, inputs" },
-  bone: { value: "#EDE9DE", group: "colour", use: "slab photo backdrop, quiet bands, footer" },
-  ink: { value: "#151716", group: "colour", use: "text, icons, secondary buttons" },
-  "ink-quiet": { value: "#5F5E5A", group: "colour", use: "meta text and captions" },
-  action: { value: "#C21F32", group: "colour", use: "the one primary button, links in running text, sale price" },
-  "action-press": { value: "#A11A2A", group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", provisional: "Q-HK-1" },
+  bone: { value: R2.bone, group: "colour", use: "slab photo backdrop, quiet bands, footer" },
+  ink: { value: R2.ink, group: "colour", use: "text, icons, secondary buttons" },
+  "ink-quiet": { value: R2.quiet, group: "colour", use: "meta text and captions" },
+  action: { value: R2.action, group: "colour", use: "the one primary button, links in running text, sale price" },
+  "action-press": { value: ACTION_PRESS, group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", provisional: "Q-HK-1" },
   signal: { value: "#ED3341", group: "colour", use: "wordmark and graphic marks only, never text" },
-  line: { value: "#D6D1C4", group: "colour", use: "dividers only (decorative)" },
-  "field-border": { value: "#857F73", group: "colour", use: "inputs and checkboxes (3:1)" },
+  line: { value: R2.line, group: "colour", use: "dividers only (decorative)" },
+  "field-border": { value: R2.field, group: "colour", use: "inputs and checkboxes (3:1)" },
   good: { value: "#1F7A4D", group: "colour", use: "Tersedia, Lunas, grades back" },
   wait: { value: "#9A5B00", group: "colour", use: "Menunggu pembayaran, Di PSA" },
   "amber-tint": { value: "#FFF4DE", group: "colour", use: "warning band behind wait text (v0.1)" },
@@ -132,6 +215,8 @@ var definitions = {
   "green-tint": { value: "#E9F8EF", group: "colour", use: "success band behind good text (v0.1)" },
   // UD-03 (GL-FINAL-07): AAA warning text for older readers, used by Gelar and Loyalty.
   "warning-text-aaa": { value: "#6B4500", group: "colour", use: "warning text at AAA (UD-03), Gelar and Loyalty" },
+  // Scales (Q-HK-5).
+  ...scales,
   // v0.1 names, kept so v0.1 markup keeps working. Each points at its v0.2 colour.
   "red-500": { value: "", group: "alias", aliasOf: "signal", use: "v0.1 name: fills, large type, ecosystem strip" },
   "red-700": { value: "", group: "alias", aliasOf: "action", use: "v0.1 name: links, red button fills" },
@@ -164,20 +249,20 @@ var definitions = {
   "radius-console": { value: "8px", group: "radius", use: "consoles" },
   "radius-card": { value: "12px", group: "radius", use: "cards" },
   // Spacing. v0.1 had no scale and the doc gives none.
-  "space-1": { value: "4px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-2": { value: "8px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-3": { value: "12px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-4": { value: "16px", group: "space", use: "phone gutter", provisional: "Q-HK-2" },
-  "space-5": { value: "24px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-6": { value: "32px", group: "space", use: "desktop gutter", provisional: "Q-HK-2" },
-  "space-7": { value: "48px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-8": { value: "64px", group: "space", use: "", provisional: "Q-HK-2" },
+  "space-1": { value: "4px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-2": { value: "8px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-3": { value: "12px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-4": { value: "16px", group: "space", use: "phone gutter", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-5": { value: "24px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-6": { value: "32px", group: "space", use: "desktop gutter", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-7": { value: "48px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-8": { value: "64px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
   // Layers. v0.1 had none and the doc gives none.
-  "layer-raised": { value: "10", group: "layer", use: "sticky action bar", provisional: "Q-HK-3" },
-  "layer-header": { value: "20", group: "layer", use: "shell header", provisional: "Q-HK-3" },
-  "layer-tabbar": { value: "30", group: "layer", use: "bottom tabs", provisional: "Q-HK-3" },
-  "layer-sheet": { value: "40", group: "layer", use: "sheets, drawers, popovers", provisional: "Q-HK-3" },
-  "layer-toast": { value: "50", group: "layer", use: "toasts, above the tab bar", provisional: "Q-HK-3" },
+  "layer-raised": { value: "10", group: "layer", use: "sticky action bar", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-header": { value: "20", group: "layer", use: "shell header", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-tabbar": { value: "30", group: "layer", use: "bottom tabs", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-sheet": { value: "40", group: "layer", use: "sheets, drawers, popovers", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-toast": { value: "50", group: "layer", use: "toasts, above the tab bar", decided: "main session, 15 December 2026 (Q-HK-3)" },
   // Motion, v0.1. Still read by .k-reveal and .k-lift.
   fast: { value: "120ms", group: "motion", use: "v0.1" },
   base: { value: "200ms", group: "motion", use: "v0.1" },
@@ -195,7 +280,7 @@ var definitions = {
   "ease-sheet-close": { value: "cubic-bezier(0.4, 0, 1, 1)", group: "motion", use: "sheet close", reduced: "linear" },
   "reveal-turn": { value: "600ms", group: "motion", use: "Buka nilai: slab turns back to front", reduced: "0ms" },
   "reveal-settle": { value: "200ms", group: "motion", use: "Buka nilai: grade label settles", reduced: "120ms" },
-  "ease-reveal": { value: "cubic-bezier(0.2, 0, 0, 1)", group: "motion", use: "Buka nilai", provisional: "Q-HK-4" },
+  "ease-reveal": { value: "cubic-bezier(0.2, 0, 0, 1)", group: "motion", use: "Buka nilai", decided: "main session, 15 December 2026 (Q-HK-4)" },
   "fade-reduced": { value: "120ms", group: "motion", use: "the cross-fade under reduced motion" },
   "tilt-max": { value: "6deg", group: "motion", use: "slab viewer tilt", reduced: "0deg" }
 };
@@ -270,50 +355,64 @@ var legacyColourMap = Object.fromEntries(
 );
 
 // src/nuxt-ui.ts
+var Q52 = "main session, 15 December 2026 (Q-HK-5)";
 var nuxtUiVariables = {
   "--ui-primary": { value: "var(--k-action)" },
   "--ui-secondary": { value: "var(--k-ink)" },
   "--ui-success": { value: "var(--k-good)" },
   "--ui-warning": { value: "var(--k-wait)" },
-  // The house rule: never red for form errors; ink carries validation text.
-  "--ui-error": { value: "var(--k-ink)", provisional: "Q-HK-6" },
-  "--ui-info": { value: "var(--k-ink)", provisional: "Q-HK-6" },
+  // The house rule: never red for form errors; ink carries validation text. In back offices a
+  // failed state is a text label in ink, with no colour of its own (Q-HK-6).
+  "--ui-error": { value: "var(--k-ink)", decided: "main session, 15 December 2026 (Q-HK-6)" },
+  "--ui-info": { value: "var(--k-ink)", decided: "main session, 15 December 2026 (Q-HK-6)" },
   "--ui-text-dimmed": { value: "var(--k-ink-quiet)" },
   "--ui-text-muted": { value: "var(--k-ink-quiet)" },
   "--ui-text-toned": { value: "var(--k-ink-quiet)" },
   "--ui-text": { value: "var(--k-ink)" },
   "--ui-text-highlighted": { value: "var(--k-ink)" },
   "--ui-text-inverted": { value: "var(--k-card)" },
-  "--ui-bg": { value: "var(--k-card)", provisional: "Q-HK-7" },
-  "--ui-bg-muted": { value: "var(--k-paper)", provisional: "Q-HK-7" },
-  "--ui-bg-elevated": { value: "var(--k-paper)", provisional: "Q-HK-7" },
-  "--ui-bg-accented": { value: "var(--k-bone)", provisional: "Q-HK-7" },
+  // White cards on paper pages (Q-HK-7): --ui-bg is the card, popover and input surface;
+  // the page itself is paper (see nuxtUiPageBackground).
+  "--ui-bg": { value: "var(--k-card)", decided: "main session, 15 December 2026 (Q-HK-7)" },
+  "--ui-bg-muted": { value: "var(--k-paper)", decided: "main session, 15 December 2026 (Q-HK-7)" },
+  "--ui-bg-elevated": { value: "var(--k-paper)", decided: "main session, 15 December 2026 (Q-HK-7)" },
+  "--ui-bg-accented": { value: "var(--k-bone)", decided: "main session, 15 December 2026 (Q-HK-7)" },
   "--ui-bg-inverted": { value: "var(--k-ink)" },
   "--ui-border": { value: "var(--k-line)" },
   "--ui-border-muted": { value: "var(--k-line)" },
   "--ui-border-accented": { value: "var(--k-field-border)" },
   "--ui-border-inverted": { value: "var(--k-ink)" },
-  "--ui-radius": { value: "0.25rem", provisional: "Q-HK-7" }
+  "--ui-radius": { value: "0.25rem", decided: "main session, 15 December 2026 (Q-HK-7)" },
+  // The kit's own scales for Nuxt UI's shade utilities (Q-HK-5). Set here as well as named in
+  // app.config, so they hold even where Tailwind does not emit unused theme variables.
+  ...Object.fromEntries(
+    ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].flatMap((sh) => [
+      [`--ui-color-primary-${sh}`, { value: `var(--k-action-${sh})`, decided: Q52 }],
+      [`--ui-color-neutral-${sh}`, { value: `var(--k-neutral-${sh})`, decided: Q52 }]
+    ])
+  )
 };
+var nuxtUiPageBackground = "var(--k-paper)";
 var nuxtUiAppConfig = {
   ui: {
     colors: {
-      primary: "red",
-      secondary: "stone",
+      primary: "k-action",
+      secondary: "k-neutral",
       success: "green",
       warning: "amber",
-      error: "stone",
-      info: "stone",
-      neutral: "stone"
+      error: "k-neutral",
+      info: "k-neutral",
+      neutral: "k-neutral"
     }
   }
 };
-var nuxtUiAppConfigProvisional = "Q-HK-5";
+var nuxtUiAppConfigDecision = Q52;
 
 // src/emit.ts
 var GENERATED = "Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.";
 var HEADINGS = {
   colour: "colour (Ade, 15 December 2026, R2)",
+  scale: "50 to 950 scales generated from the R2 colours",
   alias: "v0.1 names, kept: each points at its v0.2 colour",
   type: "type: Outfit, mono for cert and order numbers only; phone scale 34/28/22/17/15/13",
   size: "sizes",
@@ -325,7 +424,7 @@ var HEADINGS = {
 var entries = () => Object.entries(tokenDefinitions);
 var cssValue = (d) => d.aliasOf ? `var(--k-${d.aliasOf})` : d.value;
 function comment(d) {
-  const parts = [d.use, d.provisional ? `PROVISIONAL ${d.provisional}` : ""].filter(Boolean);
+  const parts = [d.use, d.provisional ? `PROVISIONAL ${d.provisional}` : "", d.decided ? `decided by ${d.decided}` : ""].filter(Boolean);
   return parts.length ? ` /* ${parts.join("; ")} */` : "";
 }
 function emitTokensCss() {
@@ -362,6 +461,7 @@ function emitTokensCss() {
 }
 var TW_NAMESPACE = {
   colour: (n) => `--color-k-${n}`,
+  scale: (n) => `--color-k-${n}`,
   alias: (n) => `--color-k-${n}`,
   type: (n) => {
     if (n === "font") return "--font-k";
@@ -405,9 +505,11 @@ function emitNuxtUiCss() {
     ":root{"
   ];
   for (const [prop, v] of Object.entries(nuxtUiVariables)) {
-    lines.push(`  ${prop}:${v.value};${v.provisional ? ` /* PROVISIONAL ${v.provisional} */` : ""}`);
+    const note = v.provisional ? ` /* PROVISIONAL ${v.provisional} */` : v.decided ? ` /* decided by ${v.decided} */` : "";
+    lines.push(`  ${prop}:${v.value};${note}`);
   }
   lines.push("}");
+  lines.push(`body{background-color:${nuxtUiPageBackground}}`);
   return lines.join("\n") + "\n";
 }
 
@@ -615,6 +717,8 @@ function renderCardViewerHTML(o) {
   KIT_VERSION,
   PROSE_FILE,
   RETIRED_COLOURS,
+  SHADES,
+  actionScale,
   buttonClass,
   cardViewerHostAttributes,
   contrastPairs,
@@ -628,10 +732,13 @@ function renderCardViewerHTML(o) {
   hexToRgb,
   houseKitPreset,
   legacyColourMap,
+  mix,
+  neutralScale,
   normaliseLang,
   notForText,
   nuxtUiAppConfig,
-  nuxtUiAppConfigProvisional,
+  nuxtUiAppConfigDecision,
+  nuxtUiPageBackground,
   nuxtUiVariables,
   productPresets,
   provisionalTokens,

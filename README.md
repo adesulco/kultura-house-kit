@@ -81,7 +81,9 @@ Good and wait text fall under 4.5:1 on bone, so status words sit on paper, card 
 
 **Type**: `--k-font` Outfit for everything; `--k-mono` JetBrains Mono for cert and order numbers only; `--k-num-price` (`tabular-nums`) for prices. Phone scale `--k-text-display` / `-title` / `-section` / `-body` / `-label` / `-caption`: 34 / 28 / 22 / 17 / 15 / 13 px. Floor 13 px on phones, 12 px on desktop. Tracking `--k-tracking-display` -0.01em (display only), `--k-tracking-label` +0.01em. There is no desktop scale yet (Q-HK-8).
 
-**Sizes**: `--k-header-h` 56 px, `--k-target` 44 px, `--k-btn-primary-h-phone` 48 px, `--k-btn-primary-h` 44 px. **Radius** (v0.1): `--k-radius-pill` 9999px for buttons, `-console` 8px, `-card` 12px. **Spacing** `--k-space-1` to `-8` (4 to 64 px) and **layers** `--k-layer-raised` to `--k-layer-toast` are PROVISIONAL (Q-HK-2, Q-HK-3).
+**Sizes**: `--k-header-h` 56 px, `--k-target` 44 px, `--k-btn-primary-h-phone` 48 px, `--k-btn-primary-h` 44 px. **Radius** (v0.1): `--k-radius-pill` 9999px for buttons, `-console` 8px, `-card` 12px. **Spacing** `--k-space-1` to `-8`: 4, 8, 12, 16, 24, 32, 48, 64 px. **Layers**: `--k-layer-raised` 10 (sticky action bar), `-header` 20, `-tabbar` 30, `-sheet` 40, `-toast` 50. Both decided by the main session on 15 December 2026 (Q-HK-2, Q-HK-3).
+
+**Scales** (Q-HK-5, main session, 15 December 2026): `--k-action-50` to `-950` and `--k-neutral-50` to `-950`, generated from the R2 colours in OKLab. Action 600 is action red and 700 action-press. The neutral passes through paper (50), bone (100), line (200), field border (400), quiet ink (600) and ink (900). Tailwind 4 gets them as `k-action-*` and `k-neutral-*`; Nuxt UI uses them for primary and neutral.
 
 **Motion**
 
@@ -92,7 +94,7 @@ Good and wait text fall under 4.5:1 on bone, so status words sit on paper, card 
 | `--k-shared` | `280ms`, same curve | Shared element transition |
 | `--k-sheet-open` + `--k-ease-sheet-open` | `320ms`, a critically damped spring as `linear()` | Sheet open, no overshoot. `linear()` needs Safari 17.2 or Chrome 113; older browsers fall back to `ease` |
 | `--k-sheet-close` + `--k-ease-sheet-close` | `220ms`, `cubic-bezier(0.4, 0, 1, 1)` | Sheet close |
-| `--k-reveal-turn` / `--k-reveal-settle` | `600ms` / `200ms` | Buka nilai; curve PROVISIONAL (Q-HK-4) |
+| `--k-reveal-turn` / `--k-reveal-settle` + `--k-ease-reveal` | `600ms` / `200ms`, the standard curve | Buka nilai (curve: Q-HK-4, main session, 15 December 2026) |
 | `--k-tilt-max` | `6deg` | Slab viewer tilt |
 
 Under `prefers-reduced-motion: reduce` tokens.css sets the transitions to a 120 ms cross-fade (`linear`), press scale to 1, tilt to 0 and the reveal turn to 0 ms, so the grade simply appears. The v0.1 motion tokens (`--k-fast`, `--k-base`, `--k-slow`, `--k-ease`) are unchanged and still drive `.k-reveal` and `.k-lift`.
@@ -125,9 +127,9 @@ import { nuxtUiAppConfig } from "@kultura/house-kit";
 export default defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, green: "green", blue: "blue" } } });
 ```
 
-nuxt-ui.css sets Nuxt UI's semantic variables (`--ui-primary` to action red, `--ui-text` to ink, `--ui-text-muted` to quiet ink, `--ui-bg`, `--ui-border` and the rest) to the kit tokens. `nuxtUiAppConfig` names Tailwind palettes for Nuxt UI's shade utilities until the kit has its own scale (Q-HK-5). Errors use ink, never red (Q-HK-6).
+nuxt-ui.css sets Nuxt UI's semantic variables (`--ui-primary` to action red, `--ui-text` to ink, `--ui-text-muted` to quiet ink, `--ui-bg`, `--ui-border` and the rest) to the kit tokens. It also sets `--ui-color-primary-*` and `--ui-color-neutral-*` to the kit scales, and `nuxtUiAppConfig` names them (`k-action`, `k-neutral`) for primary, neutral, secondary, error and info (Q-HK-5); success and warning keep Tailwind's green and amber scales. Errors use ink, never red, and a failed state is a text label in ink with no colour of its own (Q-HK-6). Pages are paper with white cards and a 4 px radius (Q-HK-7).
 
-PROVISIONAL marks a value that was not decided. Each has a question in `STATUS.md` (Q-HK-1 to Q-HK-9) and may change in a later minor release.
+PROVISIONAL marks a value that was not decided; its question is in `STATUS.md`. In v0.2 only `--k-action-press` (Q-HK-1) is PROVISIONAL; Q-HK-8 (desktop type) and Q-HK-9 (footer strip band) are open and ship no value. Values settled after the direction doc carry "decided by" and the decision in `tokens.css`.
 
 ## Type scale
 

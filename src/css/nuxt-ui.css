@@ -7,22 +7,45 @@
   --ui-secondary:var(--k-ink);
   --ui-success:var(--k-good);
   --ui-warning:var(--k-wait);
-  --ui-error:var(--k-ink); /* PROVISIONAL Q-HK-6 */
-  --ui-info:var(--k-ink); /* PROVISIONAL Q-HK-6 */
+  --ui-error:var(--k-ink); /* decided by main session, 15 December 2026 (Q-HK-6) */
+  --ui-info:var(--k-ink); /* decided by main session, 15 December 2026 (Q-HK-6) */
   --ui-text-dimmed:var(--k-ink-quiet);
   --ui-text-muted:var(--k-ink-quiet);
   --ui-text-toned:var(--k-ink-quiet);
   --ui-text:var(--k-ink);
   --ui-text-highlighted:var(--k-ink);
   --ui-text-inverted:var(--k-card);
-  --ui-bg:var(--k-card); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-muted:var(--k-paper); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-elevated:var(--k-paper); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-accented:var(--k-bone); /* PROVISIONAL Q-HK-7 */
+  --ui-bg:var(--k-card); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-muted:var(--k-paper); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-elevated:var(--k-paper); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-accented:var(--k-bone); /* decided by main session, 15 December 2026 (Q-HK-7) */
   --ui-bg-inverted:var(--k-ink);
   --ui-border:var(--k-line);
   --ui-border-muted:var(--k-line);
   --ui-border-accented:var(--k-field-border);
   --ui-border-inverted:var(--k-ink);
-  --ui-radius:0.25rem; /* PROVISIONAL Q-HK-7 */
+  --ui-radius:0.25rem; /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-color-primary-50:var(--k-action-50); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-50:var(--k-neutral-50); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-100:var(--k-action-100); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-100:var(--k-neutral-100); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-200:var(--k-action-200); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-200:var(--k-neutral-200); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-300:var(--k-action-300); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-300:var(--k-neutral-300); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-400:var(--k-action-400); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-400:var(--k-neutral-400); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-500:var(--k-action-500); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-500:var(--k-neutral-500); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-600:var(--k-action-600); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-600:var(--k-neutral-600); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-700:var(--k-action-700); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-700:var(--k-neutral-700); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-800:var(--k-action-800); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-800:var(--k-neutral-800); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-900:var(--k-action-900); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-900:var(--k-neutral-900); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-950:var(--k-action-950); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-950:var(--k-neutral-950); /* decided by main session, 15 December 2026 (Q-HK-5) */
 }
+body{background-color:var(--k-paper)}

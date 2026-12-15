@@ -1,7 +1,7 @@
 import { CardKind, Sheen } from './elements.cjs';
 
 declare const KIT_VERSION = "0.2.0";
-type TokenGroup = "colour" | "alias" | "type" | "size" | "radius" | "space" | "layer" | "motion";
+type TokenGroup = "colour" | "scale" | "alias" | "type" | "size" | "radius" | "space" | "layer" | "motion";
 interface TokenDef {
     value: string;
     group: TokenGroup;
@@ -14,91 +14,12 @@ interface TokenDef {
     aliasOf?: string;
     /** Question id in STATUS.md when the value was not decided. */
     provisional?: string;
+    /** Who settled a value the doc did not give, and when, with the question id. */
+    decided?: string;
     /** Value under prefers-reduced-motion: reduce. */
     reduced?: string;
 }
 declare const definitions: {
-    readonly paper: {
-        readonly value: "#F7F4F0";
-        readonly group: "colour";
-        readonly use: "page background";
-    };
-    readonly card: {
-        readonly value: "#FFFFFF";
-        readonly group: "colour";
-        readonly use: "tiles, sheets, inputs";
-    };
-    readonly bone: {
-        readonly value: "#EDE9DE";
-        readonly group: "colour";
-        readonly use: "slab photo backdrop, quiet bands, footer";
-    };
-    readonly ink: {
-        readonly value: "#151716";
-        readonly group: "colour";
-        readonly use: "text, icons, secondary buttons";
-    };
-    readonly "ink-quiet": {
-        readonly value: "#5F5E5A";
-        readonly group: "colour";
-        readonly use: "meta text and captions";
-    };
-    readonly action: {
-        readonly value: "#C21F32";
-        readonly group: "colour";
-        readonly use: "the one primary button, links in running text, sale price";
-    };
-    readonly "action-press": {
-        readonly value: "#A11A2A";
-        readonly group: "colour";
-        readonly use: "pressed action red (board canvas name: action-red-pressed), focus ring";
-        readonly provisional: "Q-HK-1";
-    };
-    readonly signal: {
-        readonly value: "#ED3341";
-        readonly group: "colour";
-        readonly use: "wordmark and graphic marks only, never text";
-    };
-    readonly line: {
-        readonly value: "#D6D1C4";
-        readonly group: "colour";
-        readonly use: "dividers only (decorative)";
-    };
-    readonly "field-border": {
-        readonly value: "#857F73";
-        readonly group: "colour";
-        readonly use: "inputs and checkboxes (3:1)";
-    };
-    readonly good: {
-        readonly value: "#1F7A4D";
-        readonly group: "colour";
-        readonly use: "Tersedia, Lunas, grades back";
-    };
-    readonly wait: {
-        readonly value: "#9A5B00";
-        readonly group: "colour";
-        readonly use: "Menunggu pembayaran, Di PSA";
-    };
-    readonly "amber-tint": {
-        readonly value: "#FFF4DE";
-        readonly group: "colour";
-        readonly use: "warning band behind wait text (v0.1)";
-    };
-    readonly "amber-line": {
-        readonly value: "#F2DCA8";
-        readonly group: "colour";
-        readonly use: "warning band border (v0.1)";
-    };
-    readonly "green-tint": {
-        readonly value: "#E9F8EF";
-        readonly group: "colour";
-        readonly use: "success band behind good text (v0.1)";
-    };
-    readonly "warning-text-aaa": {
-        readonly value: "#6B4500";
-        readonly group: "colour";
-        readonly use: "warning text at AAA (UD-03), Gelar and Loyalty";
-    };
     readonly "red-500": {
         readonly value: "";
         readonly group: "alias";
@@ -245,79 +166,79 @@ declare const definitions: {
         readonly value: "4px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-2": {
         readonly value: "8px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-3": {
         readonly value: "12px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-4": {
         readonly value: "16px";
         readonly group: "space";
         readonly use: "phone gutter";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-5": {
         readonly value: "24px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-6": {
         readonly value: "32px";
         readonly group: "space";
         readonly use: "desktop gutter";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-7": {
         readonly value: "48px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "space-8": {
         readonly value: "64px";
         readonly group: "space";
         readonly use: "";
-        readonly provisional: "Q-HK-2";
+        readonly decided: "main session, 15 December 2026 (Q-HK-2)";
     };
     readonly "layer-raised": {
         readonly value: "10";
         readonly group: "layer";
         readonly use: "sticky action bar";
-        readonly provisional: "Q-HK-3";
+        readonly decided: "main session, 15 December 2026 (Q-HK-3)";
     };
     readonly "layer-header": {
         readonly value: "20";
         readonly group: "layer";
         readonly use: "shell header";
-        readonly provisional: "Q-HK-3";
+        readonly decided: "main session, 15 December 2026 (Q-HK-3)";
     };
     readonly "layer-tabbar": {
         readonly value: "30";
         readonly group: "layer";
         readonly use: "bottom tabs";
-        readonly provisional: "Q-HK-3";
+        readonly decided: "main session, 15 December 2026 (Q-HK-3)";
     };
     readonly "layer-sheet": {
         readonly value: "40";
         readonly group: "layer";
         readonly use: "sheets, drawers, popovers";
-        readonly provisional: "Q-HK-3";
+        readonly decided: "main session, 15 December 2026 (Q-HK-3)";
     };
     readonly "layer-toast": {
         readonly value: "50";
         readonly group: "layer";
         readonly use: "toasts, above the tab bar";
-        readonly provisional: "Q-HK-3";
+        readonly decided: "main session, 15 December 2026 (Q-HK-3)";
     };
     readonly fast: {
         readonly value: "120ms";
@@ -407,7 +328,7 @@ declare const definitions: {
         readonly value: "cubic-bezier(0.2, 0, 0, 1)";
         readonly group: "motion";
         readonly use: "Buka nilai";
-        readonly provisional: "Q-HK-4";
+        readonly decided: "main session, 15 December 2026 (Q-HK-4)";
     };
     readonly "fade-reduced": {
         readonly value: "120ms";
@@ -419,6 +340,109 @@ declare const definitions: {
         readonly group: "motion";
         readonly use: "slab viewer tilt";
         readonly reduced: "0deg";
+    };
+    readonly "neutral-50": TokenDef;
+    readonly "neutral-100": TokenDef;
+    readonly "neutral-200": TokenDef;
+    readonly "neutral-300": TokenDef;
+    readonly "neutral-400": TokenDef;
+    readonly "neutral-500": TokenDef;
+    readonly "neutral-600": TokenDef;
+    readonly "neutral-700": TokenDef;
+    readonly "neutral-800": TokenDef;
+    readonly "neutral-900": TokenDef;
+    readonly "neutral-950": TokenDef;
+    readonly "action-50": TokenDef;
+    readonly "action-100": TokenDef;
+    readonly "action-200": TokenDef;
+    readonly "action-300": TokenDef;
+    readonly "action-400": TokenDef;
+    readonly "action-500": TokenDef;
+    readonly "action-600": TokenDef;
+    readonly "action-700": TokenDef;
+    readonly "action-800": TokenDef;
+    readonly "action-900": TokenDef;
+    readonly "action-950": TokenDef;
+    readonly paper: {
+        readonly value: "#F7F4F0";
+        readonly group: "colour";
+        readonly use: "page background";
+    };
+    readonly card: {
+        readonly value: "#FFFFFF";
+        readonly group: "colour";
+        readonly use: "tiles, sheets, inputs";
+    };
+    readonly bone: {
+        readonly value: "#EDE9DE";
+        readonly group: "colour";
+        readonly use: "slab photo backdrop, quiet bands, footer";
+    };
+    readonly ink: {
+        readonly value: "#151716";
+        readonly group: "colour";
+        readonly use: "text, icons, secondary buttons";
+    };
+    readonly "ink-quiet": {
+        readonly value: "#5F5E5A";
+        readonly group: "colour";
+        readonly use: "meta text and captions";
+    };
+    readonly action: {
+        readonly value: "#C21F32";
+        readonly group: "colour";
+        readonly use: "the one primary button, links in running text, sale price";
+    };
+    readonly "action-press": {
+        readonly value: "#A11A2A";
+        readonly group: "colour";
+        readonly use: "pressed action red (board canvas name: action-red-pressed), focus ring";
+        readonly provisional: "Q-HK-1";
+    };
+    readonly signal: {
+        readonly value: "#ED3341";
+        readonly group: "colour";
+        readonly use: "wordmark and graphic marks only, never text";
+    };
+    readonly line: {
+        readonly value: "#D6D1C4";
+        readonly group: "colour";
+        readonly use: "dividers only (decorative)";
+    };
+    readonly "field-border": {
+        readonly value: "#857F73";
+        readonly group: "colour";
+        readonly use: "inputs and checkboxes (3:1)";
+    };
+    readonly good: {
+        readonly value: "#1F7A4D";
+        readonly group: "colour";
+        readonly use: "Tersedia, Lunas, grades back";
+    };
+    readonly wait: {
+        readonly value: "#9A5B00";
+        readonly group: "colour";
+        readonly use: "Menunggu pembayaran, Di PSA";
+    };
+    readonly "amber-tint": {
+        readonly value: "#FFF4DE";
+        readonly group: "colour";
+        readonly use: "warning band behind wait text (v0.1)";
+    };
+    readonly "amber-line": {
+        readonly value: "#F2DCA8";
+        readonly group: "colour";
+        readonly use: "warning band border (v0.1)";
+    };
+    readonly "green-tint": {
+        readonly value: "#E9F8EF";
+        readonly group: "colour";
+        readonly use: "success band behind good text (v0.1)";
+    };
+    readonly "warning-text-aaa": {
+        readonly value: "#6B4500";
+        readonly group: "colour";
+        readonly use: "warning text at AAA (UD-03), Gelar and Loyalty";
     };
 };
 type TokenName = keyof typeof definitions;
@@ -494,29 +518,50 @@ declare function findRetiredColours(text: string, opts?: FindRetiredOptions): Re
 interface NuxtUiVariable {
     value: string;
     provisional?: string;
+    decided?: string;
 }
 /** Nuxt UI semantic variables and the kit value each takes. Light only. */
 declare const nuxtUiVariables: Readonly<Record<string, NuxtUiVariable>>;
+/** Page background for back offices: white cards sit on paper (Q-HK-7). */
+declare const nuxtUiPageBackground = "var(--k-paper)";
 /**
  * Merge into app.config.ts, keeping the app's own aliases:
  * `defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, ...ownAliases } } })`.
- * The palettes are Tailwind's own; the kit defines no 50 to 950 scale yet (Q-HK-5).
+ * Primary and neutral name the kit's own scales (k-action, k-neutral, in theme.css); secondary,
+ * error and info use the neutral, as errors are ink (Q-HK-6). Success and warning keep
+ * Tailwind's green and amber scales; their main colour comes from --ui-success and --ui-warning.
  */
 declare const nuxtUiAppConfig: {
     readonly ui: {
         readonly colors: {
-            readonly primary: "red";
-            readonly secondary: "stone";
+            readonly primary: "k-action";
+            readonly secondary: "k-neutral";
             readonly success: "green";
             readonly warning: "amber";
-            readonly error: "stone";
-            readonly info: "stone";
-            readonly neutral: "stone";
+            readonly error: "k-neutral";
+            readonly info: "k-neutral";
+            readonly neutral: "k-neutral";
         };
     };
 };
-/** Question id for the app.config palettes above. */
-declare const nuxtUiAppConfigProvisional = "Q-HK-5";
+/** The decision behind the app.config palettes above. */
+declare const nuxtUiAppConfigDecision = "main session, 15 December 2026 (Q-HK-5)";
+
+/** `from` mixed toward `to` by t (0 keeps `from`), in OKLab. */
+declare function mix(from: string, to: string, t: number): string;
+declare const SHADES: readonly ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+type Shade = (typeof SHADES)[number];
+/** Action red: 600 is action, 700 is action-press; lighter shades toward white, darker toward ink. */
+declare function actionScale(action: string, press: string, ink: string): Record<Shade, string>;
+/** Warm neutral through paper (50), bone (100), line (200), field border (400), quiet ink (600) and ink (900). */
+declare function neutralScale(c: {
+    paper: string;
+    bone: string;
+    line: string;
+    field: string;
+    quiet: string;
+    ink: string;
+}): Record<Shade, string>;
 
 /** tokens.css: custom properties, the reduced-motion values and the product presets. */
 declare function emitTokensCss(): string;
@@ -640,5 +685,5 @@ declare function cardViewerHostAttributes(o: CardViewerMarkupOptions): Record<st
 /** The whole element as an HTML string, for templates that cannot run React. */
 declare function renderCardViewerHTML(o: CardViewerMarkupOptions): string;
 
-export { AA_LARGE, AA_TEXT, BUTTON_SHAPES, BUTTON_SIZES, BUTTON_VARIANTS, KIT_VERSION, PROSE_FILE, RETIRED_COLOURS, buttonClass, cardViewerHostAttributes, contrastPairs, contrastRatio, ecosystemLinks, emitNuxtUiCss, emitTailwindTheme, emitTokensCss, findRetiredColours, footerStripModel, hexToRgb, houseKitPreset, legacyColourMap, normaliseLang, notForText, nuxtUiAppConfig, nuxtUiAppConfigProvisional, nuxtUiVariables, productPresets, provisionalTokens, relativeLuminance, renderCardViewerHTML, renderCardViewerInner, renderFooterStripHTML, renderFooterStripInner, tokenDefinitions, tokens };
-export type { AccentPreset, ButtonClassOptions, ButtonShape, ButtonSize, ButtonVariant, CardViewerMarkupOptions, ContrastPair, EcosystemLink, FindRetiredOptions, FooterStripModel, FooterStripOptions, NuxtUiVariable, ProductKey, RetiredColour, RetiredColourFinding, TokenDef, TokenGroup, TokenName };
+export { AA_LARGE, AA_TEXT, BUTTON_SHAPES, BUTTON_SIZES, BUTTON_VARIANTS, KIT_VERSION, PROSE_FILE, RETIRED_COLOURS, SHADES, actionScale, buttonClass, cardViewerHostAttributes, contrastPairs, contrastRatio, ecosystemLinks, emitNuxtUiCss, emitTailwindTheme, emitTokensCss, findRetiredColours, footerStripModel, hexToRgb, houseKitPreset, legacyColourMap, mix, neutralScale, normaliseLang, notForText, nuxtUiAppConfig, nuxtUiAppConfigDecision, nuxtUiPageBackground, nuxtUiVariables, productPresets, provisionalTokens, relativeLuminance, renderCardViewerHTML, renderCardViewerInner, renderFooterStripHTML, renderFooterStripInner, tokenDefinitions, tokens };
+export type { AccentPreset, ButtonClassOptions, ButtonShape, ButtonSize, ButtonVariant, CardViewerMarkupOptions, ContrastPair, EcosystemLink, FindRetiredOptions, FooterStripModel, FooterStripOptions, NuxtUiVariable, ProductKey, RetiredColour, RetiredColourFinding, Shade, TokenDef, TokenGroup, TokenName };

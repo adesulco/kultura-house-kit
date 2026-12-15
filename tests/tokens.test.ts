@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
+import { contrastRatio } from "../src/contrast";
 import { emitNuxtUiCss, emitTailwindTheme, emitTokensCss } from "../src/emit";
-import { nuxtUiAppConfig, nuxtUiAppConfigProvisional, nuxtUiVariables } from "../src/nuxt-ui";
+import { nuxtUiAppConfig, nuxtUiAppConfigDecision, nuxtUiPageBackground, nuxtUiVariables } from "../src/nuxt-ui";
+import { SHADES } from "../src/scale";
 import { KIT_VERSION, productPresets, provisionalTokens, tokenDefinitions, tokens, type TokenName } from "../src/tokens";
 
 const css = readFileSync("src/css/tokens.css", "utf8");
@@ -143,8 +145,11 @@ describe("PROVISIONAL values", () => {
   const ids = new Set([
     ...Object.values(provisionalTokens),
     ...Object.values(nuxtUiVariables).flatMap((v) => (v.provisional ? [v.provisional] : [])),
-    nuxtUiAppConfigProvisional,
   ]);
+
+  it("are only the questions still open for Ade", () => {
+    expect([...ids].sort()).toEqual(["Q-HK-1"]);
+  });
 
   it("are marked in the emitted files", () => {
     for (const [name, id] of Object.entries(provisionalTokens)) expect(css, name).toMatch(new RegExp(`--k-${name}:[^;]+; /\\*[^*]*PROVISIONAL ${id}`));
@@ -153,6 +158,62 @@ describe("PROVISIONAL values", () => {
   it("each have a question filed in STATUS.md", () => {
     expect(ids.size).toBeGreaterThan(0);
     for (const id of ids) expect(status, id).toMatch(new RegExp(`\\*\\*${id}\\*\\*`));
+  });
+});
+
+describe("values the main session decided on 15 December 2026", () => {
+  const decided = (id: string) => `main session, 15 December 2026 (${id})`;
+
+  it("carry the decision in the source and in tokens.css, and are no longer PROVISIONAL", () => {
+    const expected: Record<string, string> = { "space-1": "Q-HK-2", "space-8": "Q-HK-2", "layer-raised": "Q-HK-3", "layer-toast": "Q-HK-3", "ease-reveal": "Q-HK-4", "action-600": "Q-HK-5", "neutral-50": "Q-HK-5" };
+    for (const [name, id] of Object.entries(expected)) {
+      expect(tokenDefinitions[name as TokenName].decided, name).toBe(decided(id));
+      expect(tokenDefinitions[name as TokenName].provisional, name).toBeUndefined();
+      expect(css, name).toMatch(new RegExp(`--k-${name}:[^;]+; /\\*[^*]*decided by ${decided(id).replace(/[()]/g, "\\$&")}`));
+    }
+    expect([tokens["space-1"], tokens["space-4"], tokens["space-8"]]).toEqual(["4px", "16px", "64px"]);
+    expect([tokens["layer-raised"], tokens["layer-header"], tokens["layer-tabbar"], tokens["layer-sheet"], tokens["layer-toast"]]).toEqual(["10", "20", "30", "40", "50"]);
+    expect(tokens["ease-reveal"]).toBe(tokens["ease-standard"]);
+    for (const v of ["--ui-error", "--ui-info"]) expect(nuxtUiVariables[v]!.decided, v).toBe(decided("Q-HK-6"));
+    for (const v of ["--ui-bg", "--ui-radius"]) expect(nuxtUiVariables[v]!.decided, v).toBe(decided("Q-HK-7"));
+    expect(nuxtUiAppConfigDecision).toBe(decided("Q-HK-5"));
+  });
+
+  it("anchors the action red scale on the R2 colours (Q-HK-5)", () => {
+    expect(tokens["action-600"]).toBe(tokens.action);
+    expect(tokens["action-600"]).toBe("#C21F32");
+    expect(tokens["action-700"]).toBe(tokens["action-press"]);
+  });
+
+  it("runs the warm neutral through paper, bone, line, field border, quiet ink and ink (Q-HK-5)", () => {
+    expect([tokens["neutral-50"], tokens["neutral-100"], tokens["neutral-200"], tokens["neutral-400"], tokens["neutral-600"], tokens["neutral-900"]]).toEqual([
+      tokens.paper, tokens.bone, tokens.line, tokens["field-border"], tokens["ink-quiet"], tokens.ink,
+    ]);
+  });
+
+  it("gives both scales eleven shades that darken step by step", () => {
+    const lum = (hex: string) => contrastRatio(hex, "#000000");
+    for (const scale of ["action", "neutral"]) {
+      const values = SHADES.map((sh) => tokens[`${scale}-${sh}` as TokenName]);
+      expect(values.every((v) => /^#[0-9A-F]{6}$/.test(v)), scale).toBe(true);
+      for (let i = 1; i < values.length; i++) expect(lum(values[i]!), `${scale}-${SHADES[i]}`).toBeLessThan(lum(values[i - 1]!));
+    }
+  });
+
+  it("points Nuxt UI's primary and neutral at the kit scales", () => {
+    expect(nuxtUiAppConfig.ui.colors.primary).toBe("k-action");
+    expect(nuxtUiAppConfig.ui.colors.neutral).toBe("k-neutral");
+    for (const sh of SHADES) {
+      expect(nuxtUiVariables[`--ui-color-primary-${sh}`]!.value).toBe(`var(--k-action-${sh})`);
+      expect(nuxtUiVariables[`--ui-color-neutral-${sh}`]!.value).toBe(`var(--k-neutral-${sh})`);
+    }
+  });
+
+  it("puts white cards on paper pages in back offices, 4 px radius (Q-HK-7)", () => {
+    expect(nuxtUiVariables["--ui-bg"]!.value).toBe("var(--k-card)");
+    expect(nuxtUiPageBackground).toBe("var(--k-paper)");
+    expect(readFileSync("src/css/nuxt-ui.css", "utf8")).toContain("body{background-color:var(--k-paper)}");
+    expect(nuxtUiVariables["--ui-radius"]!.value).toBe("0.25rem");
   });
 });
 
@@ -205,5 +266,7 @@ describe("Nuxt UI theme", () => {
 
   it("gives app.config the colour aliases Nuxt UI expects", () => {
     expect(Object.keys(nuxtUiAppConfig.ui.colors).sort()).toEqual(["error", "info", "neutral", "primary", "secondary", "success", "warning"]);
+    const theme = readFileSync("src/css/theme.css", "utf8");
+    for (const name of ["k-action", "k-neutral"]) for (const sh of SHADES) expect(theme, `${name}-${sh}`).toContain(`--color-${name}-${sh}:`);
   });
 });

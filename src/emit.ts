@@ -1,13 +1,14 @@
 // Emitters: the token source (tokens.ts) written out three ways. scripts/build-css.mjs writes
 // their output to src/css/ (committed, then bundled into dist/); tests/tokens.test.ts fails
 // when a committed file differs from what these return.
-import { nuxtUiVariables } from "./nuxt-ui";
+import { nuxtUiPageBackground, nuxtUiVariables } from "./nuxt-ui";
 import { KIT_VERSION, productPresets, tokenDefinitions, type TokenDef, type TokenGroup, type TokenName } from "./tokens";
 
 const GENERATED = "Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.";
 
 const HEADINGS: Record<TokenGroup, string> = {
   colour: "colour (Ade, 15 December 2026, R2)",
+  scale: "50 to 950 scales generated from the R2 colours",
   alias: "v0.1 names, kept: each points at its v0.2 colour",
   type: "type: Outfit, mono for cert and order numbers only; phone scale 34/28/22/17/15/13",
   size: "sizes",
@@ -22,7 +23,7 @@ const entries = () => Object.entries(tokenDefinitions) as [TokenName, TokenDef][
 const cssValue = (d: TokenDef) => (d.aliasOf ? `var(--k-${d.aliasOf})` : d.value);
 
 function comment(d: TokenDef): string {
-  const parts = [d.use, d.provisional ? `PROVISIONAL ${d.provisional}` : ""].filter(Boolean);
+  const parts = [d.use, d.provisional ? `PROVISIONAL ${d.provisional}` : "", d.decided ? `decided by ${d.decided}` : ""].filter(Boolean);
   return parts.length ? ` /* ${parts.join("; ")} */` : "";
 }
 
@@ -64,6 +65,7 @@ export function emitTokensCss(): string {
 // so they stay custom properties only.
 const TW_NAMESPACE: Partial<Record<TokenGroup, (name: string) => string | null>> = {
   colour: (n) => `--color-k-${n}`,
+  scale: (n) => `--color-k-${n}`,
   alias: (n) => `--color-k-${n}`,
   type: (n) => {
     if (n === "font") return "--font-k";
@@ -111,8 +113,10 @@ export function emitNuxtUiCss(): string {
     ":root{",
   ];
   for (const [prop, v] of Object.entries(nuxtUiVariables)) {
-    lines.push(`  ${prop}:${v.value};${v.provisional ? ` /* PROVISIONAL ${v.provisional} */` : ""}`);
+    const note = v.provisional ? ` /* PROVISIONAL ${v.provisional} */` : v.decided ? ` /* decided by ${v.decided} */` : "";
+    lines.push(`  ${prop}:${v.value};${note}`);
   }
   lines.push("}");
+  lines.push(`body{background-color:${nuxtUiPageBackground}}`);
   return lines.join("\n") + "\n";
 }

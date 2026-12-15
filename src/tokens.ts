@@ -5,13 +5,16 @@
 //
 // v0.2 values: colour from Ade's decision of 15 December 2026 (R2, the warm KULT v2 base that
 // the brand hub chose on 8 December 2026), type, sizes and motion from the store and grading direction
-// approved the same day. A value marked `provisional` was not decided; its question is filed in
+// approved the same day. A value marked `decided` was settled after the doc, by the decision
+// named (a versioned config value: it changes only in a later release). A value marked
+// `provisional` was not decided; its question is filed in
 // STATUS.md under the same id, and the value may change in a later minor release.
 import { RETIRED_COLOURS } from "./retired-colours";
+import { actionScale, neutralScale, SHADES, type Shade } from "./scale";
 
 export const KIT_VERSION = "0.2.0";
 
-export type TokenGroup = "colour" | "alias" | "type" | "size" | "radius" | "space" | "layer" | "motion";
+export type TokenGroup = "colour" | "scale" | "alias" | "type" | "size" | "radius" | "space" | "layer" | "motion";
 
 export interface TokenDef {
   value: string;
@@ -25,6 +28,8 @@ export interface TokenDef {
   aliasOf?: string;
   /** Question id in STATUS.md when the value was not decided. */
   provisional?: string;
+  /** Who settled a value the doc did not give, and when, with the question id. */
+  decided?: string;
   /** Value under prefers-reduced-motion: reduce. */
   reduced?: string;
 }
@@ -43,18 +48,32 @@ const springOpen = (() => {
   return `linear(${points.join(", ")})`;
 })();
 
+// R2 colours the scales are generated from (Q-HK-5).
+const R2 = { paper: "#F7F4F0", bone: "#EDE9DE", ink: "#151716", quiet: "#5F5E5A", action: "#C21F32", line: "#D6D1C4", field: "#857F73" } as const;
+const ACTION_PRESS = "#A11A2A";
+const Q5 = "main session, 15 December 2026 (Q-HK-5)";
+
+function scaleDefs<P extends string>(prefix: P, values: Record<Shade, string>, use: string): Record<`${P}-${Shade}`, TokenDef> {
+  return Object.fromEntries(SHADES.map((sh) => [`${prefix}-${sh}`, { value: values[sh], group: "scale", use: sh === SHADES[0] ? use : "", decided: Q5 }])) as Record<`${P}-${Shade}`, TokenDef>;
+}
+
+const scales = {
+  ...scaleDefs("action", actionScale(R2.action, ACTION_PRESS, R2.ink), "action red scale: 600 is action, 700 action-press"),
+  ...scaleDefs("neutral", neutralScale(R2), "warm neutral scale: 50 paper, 100 bone, 200 line, 400 field border, 600 quiet ink, 900 ink"),
+};
+
 const definitions = {
   // Colour. Ade, 15 December 2026 (R2).
-  paper: { value: "#F7F4F0", group: "colour", use: "page background" },
+  paper: { value: R2.paper, group: "colour", use: "page background" },
   card: { value: "#FFFFFF", group: "colour", use: "tiles, sheets, inputs" },
-  bone: { value: "#EDE9DE", group: "colour", use: "slab photo backdrop, quiet bands, footer" },
-  ink: { value: "#151716", group: "colour", use: "text, icons, secondary buttons" },
-  "ink-quiet": { value: "#5F5E5A", group: "colour", use: "meta text and captions" },
-  action: { value: "#C21F32", group: "colour", use: "the one primary button, links in running text, sale price" },
-  "action-press": { value: "#A11A2A", group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", provisional: "Q-HK-1" },
+  bone: { value: R2.bone, group: "colour", use: "slab photo backdrop, quiet bands, footer" },
+  ink: { value: R2.ink, group: "colour", use: "text, icons, secondary buttons" },
+  "ink-quiet": { value: R2.quiet, group: "colour", use: "meta text and captions" },
+  action: { value: R2.action, group: "colour", use: "the one primary button, links in running text, sale price" },
+  "action-press": { value: ACTION_PRESS, group: "colour", use: "pressed action red (board canvas name: action-red-pressed), focus ring", provisional: "Q-HK-1" },
   signal: { value: "#ED3341", group: "colour", use: "wordmark and graphic marks only, never text" },
-  line: { value: "#D6D1C4", group: "colour", use: "dividers only (decorative)" },
-  "field-border": { value: "#857F73", group: "colour", use: "inputs and checkboxes (3:1)" },
+  line: { value: R2.line, group: "colour", use: "dividers only (decorative)" },
+  "field-border": { value: R2.field, group: "colour", use: "inputs and checkboxes (3:1)" },
   good: { value: "#1F7A4D", group: "colour", use: "Tersedia, Lunas, grades back" },
   wait: { value: "#9A5B00", group: "colour", use: "Menunggu pembayaran, Di PSA" },
   "amber-tint": { value: "#FFF4DE", group: "colour", use: "warning band behind wait text (v0.1)" },
@@ -62,6 +81,9 @@ const definitions = {
   "green-tint": { value: "#E9F8EF", group: "colour", use: "success band behind good text (v0.1)" },
   // UD-03 (GL-FINAL-07): AAA warning text for older readers, used by Gelar and Loyalty.
   "warning-text-aaa": { value: "#6B4500", group: "colour", use: "warning text at AAA (UD-03), Gelar and Loyalty" },
+
+  // Scales (Q-HK-5).
+  ...scales,
 
   // v0.1 names, kept so v0.1 markup keeps working. Each points at its v0.2 colour.
   "red-500": { value: "", group: "alias", aliasOf: "signal", use: "v0.1 name: fills, large type, ecosystem strip" },
@@ -99,21 +121,21 @@ const definitions = {
   "radius-card": { value: "12px", group: "radius", use: "cards" },
 
   // Spacing. v0.1 had no scale and the doc gives none.
-  "space-1": { value: "4px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-2": { value: "8px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-3": { value: "12px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-4": { value: "16px", group: "space", use: "phone gutter", provisional: "Q-HK-2" },
-  "space-5": { value: "24px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-6": { value: "32px", group: "space", use: "desktop gutter", provisional: "Q-HK-2" },
-  "space-7": { value: "48px", group: "space", use: "", provisional: "Q-HK-2" },
-  "space-8": { value: "64px", group: "space", use: "", provisional: "Q-HK-2" },
+  "space-1": { value: "4px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-2": { value: "8px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-3": { value: "12px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-4": { value: "16px", group: "space", use: "phone gutter", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-5": { value: "24px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-6": { value: "32px", group: "space", use: "desktop gutter", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-7": { value: "48px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
+  "space-8": { value: "64px", group: "space", use: "", decided: "main session, 15 December 2026 (Q-HK-2)" },
 
   // Layers. v0.1 had none and the doc gives none.
-  "layer-raised": { value: "10", group: "layer", use: "sticky action bar", provisional: "Q-HK-3" },
-  "layer-header": { value: "20", group: "layer", use: "shell header", provisional: "Q-HK-3" },
-  "layer-tabbar": { value: "30", group: "layer", use: "bottom tabs", provisional: "Q-HK-3" },
-  "layer-sheet": { value: "40", group: "layer", use: "sheets, drawers, popovers", provisional: "Q-HK-3" },
-  "layer-toast": { value: "50", group: "layer", use: "toasts, above the tab bar", provisional: "Q-HK-3" },
+  "layer-raised": { value: "10", group: "layer", use: "sticky action bar", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-header": { value: "20", group: "layer", use: "shell header", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-tabbar": { value: "30", group: "layer", use: "bottom tabs", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-sheet": { value: "40", group: "layer", use: "sheets, drawers, popovers", decided: "main session, 15 December 2026 (Q-HK-3)" },
+  "layer-toast": { value: "50", group: "layer", use: "toasts, above the tab bar", decided: "main session, 15 December 2026 (Q-HK-3)" },
 
   // Motion, v0.1. Still read by .k-reveal and .k-lift.
   fast: { value: "120ms", group: "motion", use: "v0.1" },
@@ -132,7 +154,7 @@ const definitions = {
   "ease-sheet-close": { value: "cubic-bezier(0.4, 0, 1, 1)", group: "motion", use: "sheet close", reduced: "linear" },
   "reveal-turn": { value: "600ms", group: "motion", use: "Buka nilai: slab turns back to front", reduced: "0ms" },
   "reveal-settle": { value: "200ms", group: "motion", use: "Buka nilai: grade label settles", reduced: "120ms" },
-  "ease-reveal": { value: "cubic-bezier(0.2, 0, 0, 1)", group: "motion", use: "Buka nilai", provisional: "Q-HK-4" },
+  "ease-reveal": { value: "cubic-bezier(0.2, 0, 0, 1)", group: "motion", use: "Buka nilai", decided: "main session, 15 December 2026 (Q-HK-4)" },
   "fade-reduced": { value: "120ms", group: "motion", use: "the cross-fade under reduced motion" },
   "tilt-max": { value: "6deg", group: "motion", use: "slab viewer tilt", reduced: "0deg" },
 } as const satisfies Record<string, TokenDef>;

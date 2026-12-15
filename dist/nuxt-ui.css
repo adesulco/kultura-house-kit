@@ -21,6 +21,29 @@
   --k-amber-line:#F2DCA8; /* warning band border (v0.1) */
   --k-green-tint:#E9F8EF; /* success band behind good text (v0.1) */
   --k-warning-text-aaa:#6B4500; /* warning text at AAA (UD-03), Gelar and Loyalty */
+  /* 50 to 950 scales generated from the R2 colours */
+  --k-action-50:#FEF3F2; /* action red scale: 600 is action, 700 action-press; decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-100:#FCE7E5; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-200:#F6CAC7; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-300:#EDA6A2; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-400:#E07C7A; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-500:#D14F52; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-600:#C21F32; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-700:#A11A2A; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-800:#752125; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-900:#522120; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-action-950:#331D1B; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-50:#F7F4F0; /* warm neutral scale: 50 paper, 100 bone, 200 line, 400 field border, 600 quiet ink, 900 ink; decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-100:#EDE9DE; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-200:#D6D1C4; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-300:#ADA79B; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-400:#857F73; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-500:#726E66; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-600:#5F5E5A; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-700:#40403D; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-800:#292B29; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-900:#151716; /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --k-neutral-950:#050606; /* decided by main session, 15 December 2026 (Q-HK-5) */
   /* v0.1 names, kept: each points at its v0.2 colour */
   --k-red-500:var(--k-signal); /* v0.1 name: fills, large type, ecosystem strip */
   --k-red-700:var(--k-action); /* v0.1 name: links, red button fills */
@@ -53,20 +76,20 @@
   --k-radius-console:8px; /* consoles */
   --k-radius-card:12px; /* cards */
   /* spacing */
-  --k-space-1:4px; /* PROVISIONAL Q-HK-2 */
-  --k-space-2:8px; /* PROVISIONAL Q-HK-2 */
-  --k-space-3:12px; /* PROVISIONAL Q-HK-2 */
-  --k-space-4:16px; /* phone gutter; PROVISIONAL Q-HK-2 */
-  --k-space-5:24px; /* PROVISIONAL Q-HK-2 */
-  --k-space-6:32px; /* desktop gutter; PROVISIONAL Q-HK-2 */
-  --k-space-7:48px; /* PROVISIONAL Q-HK-2 */
-  --k-space-8:64px; /* PROVISIONAL Q-HK-2 */
+  --k-space-1:4px; /* decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-2:8px; /* decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-3:12px; /* decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-4:16px; /* phone gutter; decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-5:24px; /* decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-6:32px; /* desktop gutter; decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-7:48px; /* decided by main session, 15 December 2026 (Q-HK-2) */
+  --k-space-8:64px; /* decided by main session, 15 December 2026 (Q-HK-2) */
   /* layers (z-index) */
-  --k-layer-raised:10; /* sticky action bar; PROVISIONAL Q-HK-3 */
-  --k-layer-header:20; /* shell header; PROVISIONAL Q-HK-3 */
-  --k-layer-tabbar:30; /* bottom tabs; PROVISIONAL Q-HK-3 */
-  --k-layer-sheet:40; /* sheets, drawers, popovers; PROVISIONAL Q-HK-3 */
-  --k-layer-toast:50; /* toasts, above the tab bar; PROVISIONAL Q-HK-3 */
+  --k-layer-raised:10; /* sticky action bar; decided by main session, 15 December 2026 (Q-HK-3) */
+  --k-layer-header:20; /* shell header; decided by main session, 15 December 2026 (Q-HK-3) */
+  --k-layer-tabbar:30; /* bottom tabs; decided by main session, 15 December 2026 (Q-HK-3) */
+  --k-layer-sheet:40; /* sheets, drawers, popovers; decided by main session, 15 December 2026 (Q-HK-3) */
+  --k-layer-toast:50; /* toasts, above the tab bar; decided by main session, 15 December 2026 (Q-HK-3) */
   /* motion: only transform and opacity animate */
   --k-fast:120ms; /* v0.1 */
   --k-base:200ms; /* v0.1 */
@@ -83,7 +106,7 @@
   --k-ease-sheet-close:cubic-bezier(0.4, 0, 1, 1); /* sheet close */
   --k-reveal-turn:600ms; /* Buka nilai: slab turns back to front */
   --k-reveal-settle:200ms; /* Buka nilai: grade label settles */
-  --k-ease-reveal:cubic-bezier(0.2, 0, 0, 1); /* Buka nilai; PROVISIONAL Q-HK-4 */
+  --k-ease-reveal:cubic-bezier(0.2, 0, 0, 1); /* Buka nilai; decided by main session, 15 December 2026 (Q-HK-4) */
   --k-fade-reduced:120ms; /* the cross-fade under reduced motion */
   --k-tilt-max:6deg; /* slab viewer tilt */
   /* product accent slot: each product sets these two, contrast-gated */
@@ -115,22 +138,45 @@
   --ui-secondary:var(--k-ink);
   --ui-success:var(--k-good);
   --ui-warning:var(--k-wait);
-  --ui-error:var(--k-ink); /* PROVISIONAL Q-HK-6 */
-  --ui-info:var(--k-ink); /* PROVISIONAL Q-HK-6 */
+  --ui-error:var(--k-ink); /* decided by main session, 15 December 2026 (Q-HK-6) */
+  --ui-info:var(--k-ink); /* decided by main session, 15 December 2026 (Q-HK-6) */
   --ui-text-dimmed:var(--k-ink-quiet);
   --ui-text-muted:var(--k-ink-quiet);
   --ui-text-toned:var(--k-ink-quiet);
   --ui-text:var(--k-ink);
   --ui-text-highlighted:var(--k-ink);
   --ui-text-inverted:var(--k-card);
-  --ui-bg:var(--k-card); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-muted:var(--k-paper); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-elevated:var(--k-paper); /* PROVISIONAL Q-HK-7 */
-  --ui-bg-accented:var(--k-bone); /* PROVISIONAL Q-HK-7 */
+  --ui-bg:var(--k-card); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-muted:var(--k-paper); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-elevated:var(--k-paper); /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-bg-accented:var(--k-bone); /* decided by main session, 15 December 2026 (Q-HK-7) */
   --ui-bg-inverted:var(--k-ink);
   --ui-border:var(--k-line);
   --ui-border-muted:var(--k-line);
   --ui-border-accented:var(--k-field-border);
   --ui-border-inverted:var(--k-ink);
-  --ui-radius:0.25rem; /* PROVISIONAL Q-HK-7 */
+  --ui-radius:0.25rem; /* decided by main session, 15 December 2026 (Q-HK-7) */
+  --ui-color-primary-50:var(--k-action-50); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-50:var(--k-neutral-50); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-100:var(--k-action-100); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-100:var(--k-neutral-100); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-200:var(--k-action-200); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-200:var(--k-neutral-200); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-300:var(--k-action-300); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-300:var(--k-neutral-300); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-400:var(--k-action-400); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-400:var(--k-neutral-400); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-500:var(--k-action-500); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-500:var(--k-neutral-500); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-600:var(--k-action-600); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-600:var(--k-neutral-600); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-700:var(--k-action-700); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-700:var(--k-neutral-700); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-800:var(--k-action-800); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-800:var(--k-neutral-800); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-900:var(--k-action-900); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-900:var(--k-neutral-900); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-primary-950:var(--k-action-950); /* decided by main session, 15 December 2026 (Q-HK-5) */
+  --ui-color-neutral-950:var(--k-neutral-950); /* decided by main session, 15 December 2026 (Q-HK-5) */
 }
+body{background-color:var(--k-paper)}
