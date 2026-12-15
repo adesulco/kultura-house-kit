@@ -138,9 +138,23 @@ describe("footer strip contrast and grid", () => {
     const { css, readStyles, contrastRatio } = await load();
     const { tokens } = await import("../src/tokens");
     const { AA_TEXT } = await import("../src/contrast");
-    const colours = (el: Element) => [readStyles(el, css)("--k-strip-bg")!.toUpperCase(), readStyles(el, css)("--k-strip-fg")!.toUpperCase()];
+    // Fails the test, with a message, if an element or a declared value is missing.
+    function present<T>(value: T | null | undefined, what: string): T {
+      expect(value, what).toBeDefined();
+      expect(value, what).not.toBeNull();
+      if (value === null || value === undefined) throw new Error(`missing: ${what}`);
+      return value;
+    }
+    const colours = (el: Element): [string, string] => {
+      const read = readStyles(el, css);
+      return [present(read("--k-strip-bg"), "--k-strip-bg").toUpperCase(), present(read("--k-strip-fg"), "--k-strip-fg").toUpperCase()];
+    };
     document.body.innerHTML = `${renderFooterStripHTML({})}<div data-k-strip-band="bone">${renderFooterStripHTML({})}</div>${renderFooterStripHTML({ band: "bone" })}`;
-    const [plain, viaAncestor, viaAttr] = Array.from(document.querySelectorAll("k-footer-strip"));
+    const strips = Array.from(document.querySelectorAll("k-footer-strip"));
+    expect(strips).toHaveLength(3);
+    const plain = present(strips[0], "default strip");
+    const viaAncestor = present(strips[1], "strip under data-k-strip-band");
+    const viaAttr = present(strips[2], "strip with band=bone");
     expect(colours(plain)).toEqual([tokens.signal, "#FFFFFF"]);
     for (const el of [viaAncestor, viaAttr]) {
       const [bg, fg] = colours(el);
@@ -150,7 +164,7 @@ describe("footer strip contrast and grid", () => {
     }
     // Class-only hosts (the React output before upgrade, or a vendored <footer class>) take the ancestor hook too.
     document.body.innerHTML = `<div data-k-strip-band="bone"><footer class="k-footer-strip"></footer></div>`;
-    expect(colours(document.querySelector("footer")!)).toEqual([tokens.bone, tokens.ink]);
+    expect(colours(present(document.querySelector("footer"), "class-only footer host"))).toEqual([tokens.bone, tokens.ink]);
   });
 
   it("takes the site's container through --k-strip-max and --k-strip-pad", async () => {
