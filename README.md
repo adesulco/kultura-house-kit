@@ -66,7 +66,7 @@ v0.2 tokens come from one source, `src/tokens.ts`, which the build writes out th
 | `--k-ink` | `#151716` | Text, icons, secondary buttons | 16.4:1 on paper |
 | `--k-ink-quiet` | `#5F5E5A` | Meta text, captions | 5.9:1 on paper, 5.4:1 on bone |
 | `--k-action` | `#C21F32` | The one primary button, links in running text, sale price | 5.9:1 white on it; 5.4:1 on paper |
-| `--k-action-press` | `#A51B2B` | Pressed action fill, focus ring. PROVISIONAL (Q-HK-1) | 7.5:1 white on it |
+| `--k-action-press` | `#A11A2A` | Pressed action fill, focus ring. PROVISIONAL (Q-HK-1); the board canvas calls it action-red-pressed | 7.8:1 white on it |
 | `--k-signal` | `#ED3341` | Wordmark and graphic marks only, never text | 4.1:1 on white: too low for text |
 | `--k-line` | `#D6D1C4` | Dividers only | Decorative |
 | `--k-field-border` | `#857F73` | Inputs and checkboxes | 3.6:1 on paper |

@@ -10,9 +10,11 @@ Tokens for the store and grading redesign (Phase B1). Colour from Ade's decision
 - `contrastPairs` lists every text, icon and border pair of the direction doc; the tests hold text to 4.5:1 and icons and borders to 3:1.
 - PROVISIONAL values, each with a question in STATUS.md: action-press (Q-HK-1), spacing (Q-HK-2), layers (Q-HK-3), the reveal curve (Q-HK-4), the Nuxt UI palettes (Q-HK-5), error and info colour in Nuxt UI (Q-HK-6), staff look surfaces and radius (Q-HK-7). Q-HK-8 (desktop type scale), Q-HK-9 (footer strip band) and Q-HK-10 (component sizes) ship no new value.
 
+- Development only: `pnpm.overrides` lift cross-spawn to 7.1.2 and ws to 8.23.2, which clears the critical and high audit advisories (cross-spawn command and argument injection on Windows, ws memory exhaustion) that failed CI. Neither ships in the package.
+
 What changes for current users when they move their pin from v0.1.4:
 
-- Every v0.1 token name and product preset is kept, but the colour names now carry v0.2 values: `--k-red-500` is signal red `#ED3341`, `--k-red-700` action red `#C21F32`, `--k-red-800` action-press `#A51B2B`, `--k-ink` `#151716`, `--k-paper` `#F7F4F0` (no longer white: use `--k-card` for white), `--k-surface` bone `#EDE9DE`, `--k-line` `#D6D1C4`, `--k-muted` quiet ink `#5F5E5A`, `--k-amber-text` wait `#9A5B00`, `--k-green` good `#1F7A4D`. The same holds for the JS `tokens` object, the Tailwind 3 preset and the vendored `kultura-house-kit.css`.
+- Every v0.1 token name and product preset is kept, but the colour names now carry v0.2 values: `--k-red-500` is signal red `#ED3341`, `--k-red-700` action red `#C21F32`, `--k-red-800` action-press `#A11A2A`, `--k-ink` `#151716`, `--k-paper` `#F7F4F0` (no longer white: use `--k-card` for white), `--k-surface` bone `#EDE9DE`, `--k-line` `#D6D1C4`, `--k-muted` quiet ink `#5F5E5A`, `--k-amber-text` wait `#9A5B00`, `--k-green` good `#1F7A4D`. The same holds for the JS `tokens` object, the Tailwind 3 preset and the vendored `kultura-house-kit.css`.
 - The kultura, kult and kios presets set `--k-accent` to signal red; red buttons fill with action red. The footer strip band is signal red. FanCon, FloorPass, Gelar and FanGir presets are unchanged.
 - `legacyColourMap` now maps every retired colour to its v0.2 token name.
 - TypeScript: `tokens` is now `Record<TokenName, string>`; its values are no longer literal types.

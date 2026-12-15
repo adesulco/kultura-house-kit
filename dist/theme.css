@@ -11,7 +11,7 @@
   --k-ink:#151716; /* text, icons, secondary buttons */
   --k-ink-quiet:#5F5E5A; /* meta text and captions */
   --k-action:#C21F32; /* the one primary button, links in running text, sale price */
-  --k-action-press:#A51B2B; /* pressed action fill, focus ring; PROVISIONAL Q-HK-1 */
+  --k-action-press:#A11A2A; /* pressed action red (board canvas name: action-red-pressed), focus ring; PROVISIONAL Q-HK-1 */
   --k-signal:#ED3341; /* wordmark and graphic marks only, never text */
   --k-line:#D6D1C4; /* dividers only (decorative) */
   --k-field-border:#857F73; /* inputs and checkboxes (3:1) */

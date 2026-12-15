@@ -61,7 +61,7 @@ describe.each([
 
   it("leaves the v0.2 colours, bare hex, longer hex and issue numbers alone", () => {
     const clean = [
-      "--k-action:#C21F32; --k-signal:#ED3341; --k-ink-quiet:#5F5E5A; --k-action-press:#A51B2B;",
+      "--k-action:#C21F32; --k-signal:#ED3341; --k-ink-quiet:#5F5E5A; --k-action-press:#A11A2A;",
       'const RETIRED = ["EE2F42", "999999"];',
       `commit ${h("c81e2f0")} and ${h("999999a")} and PR #24 and ${h("9999")}`,
       "rgb(237, 51, 65) rgb(194, 31, 50)",

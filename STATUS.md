@@ -14,7 +14,7 @@ Updated 15 December 2026 by Build. Plan of record: Benchmark v2, decisions DS-1 
 
 Each value below shipped as PROVISIONAL in the token source and is marked in the emitted CSS. A test fails if a PROVISIONAL id has no entry here.
 
-- **Q-HK-1** Pressed red and focus ring, `--k-action-press` `#A51B2B` (also the v0.1 `--k-red-800`). The doc says the fill "darkens one step" but gives no value; the old pressed reds are retired. White on it is 7.5:1 and it is 6.9:1 on paper. Keep `#A51B2B`, or name another?
+- **Q-HK-1** Ade: confirm #A11A2A as pressed action red. It is `--k-action-press` (the board canvas calls it action-red-pressed; it is also the v0.1 `--k-red-800` and the focus ring). The doc says the fill "darkens one step" but gives no value; the board canvas proposes #A11A2A (main session, 15 December 2026). White on it is 7.8:1, and it is 7.1:1 on paper and 6.4:1 on bone.
 - **Q-HK-2** Spacing scale `--k-space-1` to `-8`: 4, 8, 12, 16, 24, 32, 48, 64 px. v0.1 had none and the doc gives none. Adopt it for the shared shell?
 - **Q-HK-3** Layers: sticky action bar 10, header 20, tab bar 30, sheets and popovers 40, toasts 50. The doc fixes the order (toasts above the tab bar) but no numbers. Adopt?
 - **Q-HK-4** The reveal (Buka nilai) curve, `--k-ease-reveal`: the standard curve `cubic-bezier(0.2, 0, 0, 1)`. The doc gives the durations (600 ms then 200 ms) but no curve. Same curve, or its own?

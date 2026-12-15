@@ -49,9 +49,9 @@ declare const definitions: {
         readonly use: "the one primary button, links in running text, sale price";
     };
     readonly "action-press": {
-        readonly value: "#A51B2B";
+        readonly value: "#A11A2A";
         readonly group: "colour";
-        readonly use: "pressed action fill, focus ring";
+        readonly use: "pressed action red (board canvas name: action-red-pressed), focus ring";
         readonly provisional: "Q-HK-1";
     };
     readonly signal: {
