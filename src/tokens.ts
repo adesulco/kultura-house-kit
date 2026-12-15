@@ -18,7 +18,10 @@ export interface TokenDef {
   group: TokenGroup;
   /** What the token is for, written into tokens.css as a comment. */
   use: string;
-  /** For a v0.1 name kept in v0.2: the v0.2 token it now points to. tokens.css writes var(). */
+  /**
+   * For a v0.1 name kept in v0.2: the v0.2 token it now points to. tokens.css writes var(),
+   * and `value` is empty here; read the resolved colour from `tokens`.
+   */
   aliasOf?: string;
   /** Question id in STATUS.md when the value was not decided. */
   provisional?: string;

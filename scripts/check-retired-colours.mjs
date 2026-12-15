@@ -68,5 +68,11 @@ function main(exclude) {
 }
 
 // Run when called as a script (through a symlink too), not when imported.
-const self = realpathSync(fileURLToPath(import.meta.url));
-if (process.argv[1] && realpathSync(process.argv[1]) === self) main(process.argv.slice(2));
+function calledAsScript() {
+  try {
+    return !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false; // argv[1] is not a real file: imported, not run
+  }
+}
+if (calledAsScript()) main(process.argv.slice(2));

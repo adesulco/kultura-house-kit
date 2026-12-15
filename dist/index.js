@@ -238,8 +238,7 @@ var nuxtUiVariables = {
   "--ui-border-muted": { value: "var(--k-line)" },
   "--ui-border-accented": { value: "var(--k-field-border)" },
   "--ui-border-inverted": { value: "var(--k-ink)" },
-  "--ui-radius": { value: "0.25rem", provisional: "Q-HK-7" },
-  "--ui-header-height": { value: "var(--k-header-h)" }
+  "--ui-radius": { value: "0.25rem", provisional: "Q-HK-7" }
 };
 var nuxtUiAppConfig = {
   ui: {
@@ -346,7 +345,7 @@ function emitNuxtUiCss() {
   const lines = [
     `/* @kultura/house-kit Nuxt UI 4 theme v${KIT_VERSION}, the staff look (SB-4). ${GENERATED}`,
     '   Import after Nuxt UI: @import "tailwindcss"; @import "@nuxt/ui"; @import "@kultura/house-kit/nuxt-ui.css";',
-    "   and spread nuxtUiAppConfig into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */",
+    "   and merge nuxtUiAppConfig.ui.colors into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */",
     '@import "./tokens.css";',
     ":root{"
   ];

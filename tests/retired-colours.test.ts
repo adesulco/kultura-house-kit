@@ -5,6 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { findRetiredColours, PROSE_FILE, RETIRED_COLOURS } from "../src/retired-colours";
 // @ts-expect-error plain JS module with no type declarations
@@ -131,6 +132,12 @@ describe("the copyable script in another repository", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("does not run, and does not throw, when imported from a path that is not a file", () => {
+    const r = spawnSync("node", ["--input-type=module", "-e", `import(${JSON.stringify(pathToFileURL(scriptPath).href)}).then((m) => console.log(typeof m.findRetiredColours))`, "/no/such/file"], { encoding: "utf8" });
+    expect(r.status).toBe(0);
+    expect(r.stdout.trim()).toBe("function");
   });
 
   it("passes a clean repository and leaves out excluded paths", () => {

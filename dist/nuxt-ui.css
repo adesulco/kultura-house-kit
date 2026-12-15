@@ -1,6 +1,6 @@
 /* @kultura/house-kit Nuxt UI 4 theme v0.2.0, the staff look (SB-4). Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.
    Import after Nuxt UI: @import "tailwindcss"; @import "@nuxt/ui"; @import "@kultura/house-kit/nuxt-ui.css";
-   and spread nuxtUiAppConfig into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */
+   and merge nuxtUiAppConfig.ui.colors into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */
 /* @kultura/house-kit tokens v0.2.0. Custom properties only. Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.
    PROVISIONAL marks a value that was not decided; its question is in STATUS.md. */
 :root{
@@ -132,5 +132,4 @@
   --ui-border-accented:var(--k-field-border);
   --ui-border-inverted:var(--k-ink);
   --ui-radius:0.25rem; /* PROVISIONAL Q-HK-7 */
-  --ui-header-height:var(--k-header-h);
 }

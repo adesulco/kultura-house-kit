@@ -7,7 +7,10 @@ interface TokenDef {
     group: TokenGroup;
     /** What the token is for, written into tokens.css as a comment. */
     use: string;
-    /** For a v0.1 name kept in v0.2: the v0.2 token it now points to. tokens.css writes var(). */
+    /**
+     * For a v0.1 name kept in v0.2: the v0.2 token it now points to. tokens.css writes var(),
+     * and `value` is empty here; read the resolved colour from `tokens`.
+     */
     aliasOf?: string;
     /** Question id in STATUS.md when the value was not decided. */
     provisional?: string;
@@ -490,7 +493,8 @@ interface NuxtUiVariable {
 /** Nuxt UI semantic variables and the kit value each takes. Light only. */
 declare const nuxtUiVariables: Readonly<Record<string, NuxtUiVariable>>;
 /**
- * Spread into app.config.ts: `export default defineAppConfig({ ui: { ...nuxtUiAppConfig.ui } })`.
+ * Merge into app.config.ts, keeping the app's own aliases:
+ * `defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, ...ownAliases } } })`.
  * The palettes are Tailwind's own; the kit defines no 50 to 950 scale yet (Q-HK-5).
  */
 declare const nuxtUiAppConfig: {

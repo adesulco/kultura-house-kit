@@ -127,6 +127,13 @@ describe("tokens.css", () => {
   });
 });
 
+describe("hand-written fallbacks follow the token source", () => {
+  it("footer strip band is signal red and the card viewer focus fallback is action-press", () => {
+    expect(readFileSync("src/css/footer-strip.css", "utf8")).toContain(`--k-strip-bg:${tokens.signal};`);
+    expect(readFileSync("src/css/card-viewer.css", "utf8")).toContain(`var(--k-red-800,${tokens["action-press"]})`);
+  });
+});
+
 describe("PROVISIONAL values", () => {
   const ids = new Set([
     ...Object.values(provisionalTokens),
@@ -177,6 +184,7 @@ describe("Nuxt UI theme", () => {
     expect(nuxtUiVariables["--ui-primary"]!.value).toBe("var(--k-action)");
     expect(nuxtUiVariables["--ui-text"]!.value).toBe("var(--k-ink)");
     expect(nuxtUiVariables["--ui-text-muted"]!.value).toBe("var(--k-ink-quiet)");
+    expect(nuxtUiVariables["--ui-header-height"], "the 56 px header is the collectors' shell, not the staff look").toBeUndefined();
   });
 
   it("points every var() at a token the kit declares", () => {

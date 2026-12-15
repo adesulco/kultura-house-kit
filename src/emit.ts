@@ -106,7 +106,7 @@ export function emitNuxtUiCss(): string {
   const lines: string[] = [
     `/* @kultura/house-kit Nuxt UI 4 theme v${KIT_VERSION}, the staff look (SB-4). ${GENERATED}`,
     '   Import after Nuxt UI: @import "tailwindcss"; @import "@nuxt/ui"; @import "@kultura/house-kit/nuxt-ui.css";',
-    "   and spread nuxtUiAppConfig into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */",
+    "   and merge nuxtUiAppConfig.ui.colors into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */",
     '@import "./tokens.css";',
     ":root{",
   ];

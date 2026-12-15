@@ -120,7 +120,8 @@ export default defineNuxtConfig({ ui: { colorMode: false } });
 ```ts
 // app/app.config.ts
 import { nuxtUiAppConfig } from "@kultura/house-kit";
-export default defineAppConfig({ ui: { ...nuxtUiAppConfig.ui } });
+// merge, so the app's own aliases (green, blue, red in the grading dashboard) stay
+export default defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, green: "green", blue: "blue" } } });
 ```
 
 nuxt-ui.css sets Nuxt UI's semantic variables (`--ui-primary` to action red, `--ui-text` to ink, `--ui-text-muted` to quiet ink, `--ui-bg`, `--ui-border` and the rest) to the kit tokens. `nuxtUiAppConfig` names Tailwind palettes for Nuxt UI's shade utilities until the kit has its own scale (Q-HK-5). Errors use ink, never red (Q-HK-6).
@@ -159,6 +160,8 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], display: "swa
 Red fills are red-700 (action red from v0.2) at every size: button text is 14 to 18 px, and white on signal red is only 4.1:1. The accent variant takes each product's text-safe pair, so red presets fill with red-700 and the other presets with their own accent.
 
 ![Button matrix](docs/button-matrix.png)
+
+The image and the examples screenshots in `docs/` still show the v0.1 colours; they are regenerated with `pnpm matrix` when the shell build moves the button classes (Q-HK-10).
 
 Generated from `examples/` with `pnpm matrix`. Computed styles for every combination are snapshot-tested.
 

@@ -39,11 +39,11 @@ export const nuxtUiVariables: Readonly<Record<string, NuxtUiVariable>> = {
   "--ui-border-accented": { value: "var(--k-field-border)" },
   "--ui-border-inverted": { value: "var(--k-ink)" },
   "--ui-radius": { value: "0.25rem", provisional: "Q-HK-7" },
-  "--ui-header-height": { value: "var(--k-header-h)" },
 };
 
 /**
- * Spread into app.config.ts: `export default defineAppConfig({ ui: { ...nuxtUiAppConfig.ui } })`.
+ * Merge into app.config.ts, keeping the app's own aliases:
+ * `defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, ...ownAliases } } })`.
  * The palettes are Tailwind's own; the kit defines no 50 to 950 scale yet (Q-HK-5).
  */
 export const nuxtUiAppConfig = {
