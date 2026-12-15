@@ -1,8 +1,31 @@
 # STATUS: kultura-house-kit
 
-Updated 21 Nov 2026 by Build. Plan of record: Benchmark v2, decisions DS-1 to DS-6.
+Updated 15 December 2026 by Build. Plan of record: Benchmark v2, decisions DS-1 to DS-6; for v0.2, the store and grading direction Ade approved on 15 December 2026.
 
-## Start here: clean stop, Saturday 21 November 2026
+## Start here: v0.2 tokens in review, Tuesday 15 December 2026
+
+- **Branch `build/v0.2-tokens`, as a draft PR** (Phase B1 of the store and grading redesign). Version 0.2.0. Ade reviews, merges and tags `v0.2.0` on the merge commit; nothing is tagged yet. `main` and the v0.1.4 tag are untouched, and every product stays on its pin until it moves.
+- **What it holds:** one token source (`src/tokens.ts`) written out as `tokens.css`, a Tailwind 4 `theme.css` and a Nuxt UI 4 `nuxt-ui.css` with `nuxtUiAppConfig` (staff look, SB-4; checked against Nuxt UI 4.3.0 in kultura-submission-dashboard). Colour from Ade's decision of 15 December 2026 (R2); type, sizes and motion from the direction doc. The v0.1 names and presets stay and carry the new values. See the CHANGELOG for what changes for current users.
+- **Retired colours:** the eight values in `RETIRED_COLOURS` are gone from every tracked file, `dist/` included, and a sweep test keeps them out. `scripts/check-retired-colours.mjs` is the copyable check for kios-storefront and the grading repos (as the arrow test works); it is attached to the release.
+- **Left for the shell build (19 January 2027, with grading R5):** the type classes, button heights and the card viewer's tilt (8 degrees, the doc says 6) are not changed in v0.2 (Q-HK-10).
+- **Rules.** Never push to `main`; open the PR and stop, and Ade merges. Commits use the no-reply address `265466687+adesulco@users.noreply.github.com`. No tool or AI naming anywhere.
+
+### Open questions for v0.2 (PROVISIONAL values)
+
+Each value below shipped as PROVISIONAL in the token source and is marked in the emitted CSS. A test fails if a PROVISIONAL id has no entry here.
+
+- **Q-HK-1** Pressed red and focus ring, `--k-action-press` `#A51B2B` (also the v0.1 `--k-red-800`). The doc says the fill "darkens one step" but gives no value; the old pressed reds are retired. White on it is 7.5:1 and it is 6.9:1 on paper. Keep `#A51B2B`, or name another?
+- **Q-HK-2** Spacing scale `--k-space-1` to `-8`: 4, 8, 12, 16, 24, 32, 48, 64 px. v0.1 had none and the doc gives none. Adopt it for the shared shell?
+- **Q-HK-3** Layers: sticky action bar 10, header 20, tab bar 30, sheets and popovers 40, toasts 50. The doc fixes the order (toasts above the tab bar) but no numbers. Adopt?
+- **Q-HK-4** The reveal (Buka nilai) curve, `--k-ease-reveal`: the standard curve `cubic-bezier(0.2, 0, 0, 1)`. The doc gives the durations (600 ms then 200 ms) but no curve. Same curve, or its own?
+- **Q-HK-5** Nuxt UI palettes in `nuxtUiAppConfig`: primary `red`, success `green`, warning `amber`, secondary, error, info and neutral `stone` (Tailwind's own scales). The semantic variables come from the kit, but Nuxt UI's shade utilities still read these scales. Should the kit ship its own 50 to 950 scales for action red and a warm neutral?
+- **Q-HK-6** Nuxt UI error and info colour: ink (`--ui-error`, `--ui-info`), from the house rule "never red for form errors". Does the staff look want a distinct colour for failed states in back offices (a failed payment badge), or does ink hold there too?
+- **Q-HK-7** Staff look surfaces in Nuxt UI: page `--ui-bg` card white, muted and elevated paper, accented bone, `--ui-radius` 0.25rem (Nuxt UI's default; the grading finance boards use 4 px cards). Confirm, or move back offices to paper pages or the v0.1 console radius of 8 px?
+- **Q-HK-8** Desktop type scale. The doc gives the phone scale only (34/28/22/17/15/13) and a 12 px desktop floor; v0.2 ships no desktop steps. What are they?
+- **Q-HK-9** Footer strip band. It stays a signal red band with white 19 px bold text (4.1:1, large text only), as in v0.1. The doc puts "the footer" on bone. Does the ecosystem strip move to bone with ink text, for every product or only for store and grading?
+- **Q-HK-10** Component sizes. v0.2 ships the doc's sizes as tokens only (primary button 48 px on phones and 44 px elsewhere, 44 px targets, the phone type scale, 6 degree slab tilt). The `.k-btn` classes keep hero 52, default 44 and compact 36 px (compact is under the 44 px target), the type classes keep the v0.1 scale, and the card viewer keeps 8 degrees, so v0.1 products see no layout change. Move the classes in the shell build of 19 January 2027, or in v0.2 itself?
+
+## Earlier stop: Saturday 21 November 2026 (superseded by the block above)
 
 The house kit session stopped on 21 November 2026, on Ade's word. No kit work is in progress. The next session reads this block first.
 
@@ -43,6 +66,7 @@ The house kit session stopped on 10 November 2026, on Ade's word. No kit work is
 | Dependencies | 1 Nov: actions group, jsdom 30, TypeScript 6, ESLint 10 merged ([#12](https://github.com/adesulco/kultura-house-kit/pull/12)); 10 Nov: minor and patch group ([#17](https://github.com/adesulco/kultura-house-kit/pull/17)); major @types/node and React updates ignored on purpose (Node 22, React 18 floor) |
 | Branch protection | 1 Nov: `quick` and `full` required on `main` |
 | [#20 v0.1.3](https://github.com/adesulco/kultura-house-kit/pull/20) | Merged 20 Nov, not tagged: FanCon link to `https://fancon.id`. Ships in v0.1.4 |
+| Build `v0.2.0` (branch `build/v0.2-tokens`) | Draft PR, 15 December 2026. Tokens for the store and grading redesign; ten questions Q-HK-1 to Q-HK-10 above. Not tagged |
 | Tag [`v0.1.4`](https://github.com/adesulco/kultura-house-kit/releases/tag/v0.1.4) | Tagged 20 Nov on `30eaa22` ([#24](https://github.com/adesulco/kultura-house-kit/pull/24)). The arrow rule (D10) and its sweep; FanCon uses only the footer strip and the motion and performance rules; `fancon` preset removal planned for January 2027 |
 | [kultura-co-id #192](https://github.com/adesulco/kultura-co-id/pull/192) | Draft, on v0.1.2, reviewed 7 and 8 Nov: server-rendered strip with no entity line (the footer copyright already names the company), Lighthouse on `/en` and `/id` pinned to the v0.1.2 commit, only the bypass secret passed. Site CI and preview green. `lighthouse` measures nothing until the repository secret `VERCEL_AUTOMATION_BYPASS_SECRET` exists (still absent 10 Nov). Moves to v0.1.3 after #20 |
 | [fancon-id #26](https://github.com/adesulco/fancon-id/pull/26) | Merged 1 Nov on v0.1.0: install and `fancon` preset only, no visual change. The FanCon pilot drafts (#27 to #31) use v0.1.2, and #31 adds the server-rendered strip |
@@ -70,6 +94,7 @@ Review fixes before the tag (31 Oct):
 
 ## Waiting on Ade
 
+0. **v0.2.0:** review and merge the draft PR, then tag `v0.2.0` on the merge commit; answer Q-HK-1 to Q-HK-10 when convenient (each PROVISIONAL value works until then).
 1. **Vercel bypass secret for kultura-co-id.** Create it in Vercel: kultura-co-id, Settings, Deployment Protection, Protection Bypass for Automation. Save it in GitHub as the repository secret `VERCEL_AUTOMATION_BYPASS_SECRET`: Settings, Secrets and variables, Actions. Then rerun the `lighthouse` check on #192. The first run is also the first real test of the v0.1.2 cookie bypass, because Vercel's docs do not name the cookie or say which paths take the bypass link.
 2. ~~Merge kit #20 and tag.~~ Done 20 Nov: #20 and #24 merged, `v0.1.4` tagged.
 3. **Merge kultura-co-id #192** once it is on v0.1.4 and Lighthouse passes. Watch LCP: one manual run on the live home page measured 2.51 s against the 2.5 s limit.

@@ -1,28 +1,108 @@
 /* @kultura/house-kit base: tokens + type scale + buttons + focus + motion + footer + card viewer. */
-/* @kultura/house-kit tokens v0.1. Custom properties only. Names are final for v0.1. */
+/* @kultura/house-kit tokens v0.2.0. Custom properties only. Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.
+   PROVISIONAL marks a value that was not decided; its question is in STATUS.md. */
 :root{
-  /* brand */
-  --k-red-500:#EE2F42;   /* fills, large type >= 24px, logo, ecosystem strip */
-  --k-red-700:#C81E2F;   /* links, small buttons, text-size red (5.7:1 on white). PSA site's #C81E30 maps here */
-  --k-red-800:#B0182A;   /* pressed state, focus ring */
-  /* neutrals */
-  --k-ink:#0A0A0A; --k-paper:#FFFFFF; --k-surface:#F4F4F4; --k-line:#E6E6E6; --k-muted:#6E6E76;
-  /* status (never red for form errors) */
-  --k-amber-text:#8A5A00; --k-amber-tint:#FFF4DE; --k-amber-line:#F2DCA8;
-  --k-green:#0F7A3D; --k-green-tint:#E9F8EF;
+  /* colour (Ade, 15 December 2026, R2) */
+  --k-paper:#F7F4F0; /* page background */
+  --k-card:#FFFFFF; /* tiles, sheets, inputs */
+  --k-bone:#EDE9DE; /* slab photo backdrop, quiet bands, footer */
+  --k-ink:#151716; /* text, icons, secondary buttons */
+  --k-ink-quiet:#5F5E5A; /* meta text and captions */
+  --k-action:#C21F32; /* the one primary button, links in running text, sale price */
+  --k-action-press:#A51B2B; /* pressed action fill, focus ring; PROVISIONAL Q-HK-1 */
+  --k-signal:#ED3341; /* wordmark and graphic marks only, never text */
+  --k-line:#D6D1C4; /* dividers only (decorative) */
+  --k-field-border:#857F73; /* inputs and checkboxes (3:1) */
+  --k-good:#1F7A4D; /* Tersedia, Lunas, grades back */
+  --k-wait:#9A5B00; /* Menunggu pembayaran, Di PSA */
+  --k-amber-tint:#FFF4DE; /* warning band behind wait text (v0.1) */
+  --k-amber-line:#F2DCA8; /* warning band border (v0.1) */
+  --k-green-tint:#E9F8EF; /* success band behind good text (v0.1) */
+  /* v0.1 names, kept: each points at its v0.2 colour */
+  --k-red-500:var(--k-signal); /* v0.1 name: fills, large type, ecosystem strip */
+  --k-red-700:var(--k-action); /* v0.1 name: links, red button fills */
+  --k-red-800:var(--k-action-press); /* v0.1 name: pressed state, focus ring */
+  --k-surface:var(--k-bone); /* v0.1 name: quiet bands */
+  --k-muted:var(--k-ink-quiet); /* v0.1 name: meta text */
+  --k-amber-text:var(--k-wait); /* v0.1 name: warning text */
+  --k-green:var(--k-good); /* v0.1 name: success text */
+  /* type: Outfit, mono for cert and order numbers only; phone scale 34/28/22/17/15/13 */
+  --k-font:"Outfit",system-ui,sans-serif; /* every text */
+  --k-mono:"JetBrains Mono",ui-monospace,monospace; /* cert and order numbers only */
+  --k-num-price:tabular-nums; /* font-variant-numeric for prices (Outfit) */
+  --k-text-display:34px; /* phone scale: display */
+  --k-text-title:28px; /* phone scale: title */
+  --k-text-section:22px; /* phone scale: section */
+  --k-text-body:17px; /* phone scale: body */
+  --k-text-label:15px; /* phone scale: label */
+  --k-text-caption:13px; /* phone scale: caption */
+  --k-text-floor-phone:13px; /* nothing smaller on a phone */
+  --k-text-floor-desktop:12px; /* nothing smaller on desktop */
+  --k-tracking-display:-0.01em; /* display sizes */
+  --k-tracking-label:0.01em; /* labels */
+  /* sizes */
+  --k-header-h:56px; /* shell header */
+  --k-target:44px; /* smallest hit area */
+  --k-btn-primary-h-phone:48px; /* primary button on phones */
+  --k-btn-primary-h:44px; /* primary button elsewhere */
+  /* radius (v0.1) */
+  --k-radius-pill:9999px; /* buttons on collectors' sites */
+  --k-radius-console:8px; /* consoles */
+  --k-radius-card:12px; /* cards */
+  /* spacing */
+  --k-space-1:4px; /* PROVISIONAL Q-HK-2 */
+  --k-space-2:8px; /* PROVISIONAL Q-HK-2 */
+  --k-space-3:12px; /* PROVISIONAL Q-HK-2 */
+  --k-space-4:16px; /* phone gutter; PROVISIONAL Q-HK-2 */
+  --k-space-5:24px; /* PROVISIONAL Q-HK-2 */
+  --k-space-6:32px; /* desktop gutter; PROVISIONAL Q-HK-2 */
+  --k-space-7:48px; /* PROVISIONAL Q-HK-2 */
+  --k-space-8:64px; /* PROVISIONAL Q-HK-2 */
+  /* layers (z-index) */
+  --k-layer-raised:10; /* sticky action bar; PROVISIONAL Q-HK-3 */
+  --k-layer-header:20; /* shell header; PROVISIONAL Q-HK-3 */
+  --k-layer-tabbar:30; /* bottom tabs; PROVISIONAL Q-HK-3 */
+  --k-layer-sheet:40; /* sheets, drawers, popovers; PROVISIONAL Q-HK-3 */
+  --k-layer-toast:50; /* toasts, above the tab bar; PROVISIONAL Q-HK-3 */
+  /* motion: only transform and opacity animate */
+  --k-fast:120ms; /* v0.1 */
+  --k-base:200ms; /* v0.1 */
+  --k-slow:320ms; /* v0.1 */
+  --k-ease:cubic-bezier(.2,.7,.2,1); /* v0.1 */
+  --k-press:80ms; /* touch-down feedback, 0 to 80 ms */
+  --k-press-scale:0.97; /* scale on touch-down */
+  --k-release:120ms; /* release, with ease-standard */
+  --k-ease-standard:cubic-bezier(0.2, 0, 0, 1); /* release and shared element */
+  --k-shared:280ms; /* shared element transition */
+  --k-sheet-open:320ms; /* sheet open */
+  --k-ease-sheet-open:linear(0, 0.114, 0.321, 0.516, 0.671, 0.783, 0.86, 0.911, 0.944, 0.966, 0.979, 0.987, 0.992, 0.995, 0.997, 0.998, 1); /* critically damped spring, no overshoot */
+  --k-sheet-close:220ms; /* sheet close */
+  --k-ease-sheet-close:cubic-bezier(0.4, 0, 1, 1); /* sheet close */
+  --k-reveal-turn:600ms; /* Buka nilai: slab turns back to front */
+  --k-reveal-settle:200ms; /* Buka nilai: grade label settles */
+  --k-ease-reveal:cubic-bezier(0.2, 0, 0, 1); /* Buka nilai; PROVISIONAL Q-HK-4 */
+  --k-fade-reduced:120ms; /* the cross-fade under reduced motion */
+  --k-tilt-max:6deg; /* slab viewer tilt */
   /* product accent slot: each product sets these two, contrast-gated */
   --k-accent:var(--k-red-500); --k-on-accent:#FFFFFF;
-  /* type */
-  --k-font:"Outfit",system-ui,sans-serif;
-  --k-mono:"JetBrains Mono",ui-monospace,monospace;
-  /* radius */
-  --k-radius-pill:9999px; --k-radius-console:8px; --k-radius-card:12px;
-  /* motion */
-  --k-fast:120ms; --k-base:200ms; --k-slow:320ms; --k-ease:cubic-bezier(.2,.7,.2,1);
 }
 
+/* Reduced motion: every transition becomes a 120 ms cross-fade; the reveal simply appears. */
+@media (prefers-reduced-motion:reduce){:root{
+  --k-press:0ms;
+  --k-press-scale:1;
+  --k-shared:120ms;
+  --k-sheet-open:120ms;
+  --k-ease-sheet-open:linear;
+  --k-sheet-close:120ms;
+  --k-ease-sheet-close:linear;
+  --k-reveal-turn:0ms;
+  --k-reveal-settle:120ms;
+  --k-tilt-max:0deg;
+}}
+
 /* Product accent presets. Set data-k-product on <html>. FanHub sets none (DS-2). */
-[data-k-product="kultura"],[data-k-product="kult"],[data-k-product="kios"]{--k-accent:#EE2F42;--k-on-accent:#FFFFFF;}
+[data-k-product="kultura"],[data-k-product="kult"],[data-k-product="kios"]{--k-accent:#ED3341;--k-on-accent:#FFFFFF;}
 [data-k-product="fancon"]{--k-accent:#EFFF42;--k-on-accent:#0A0A0A;}
 [data-k-product="floorpass"]{--k-accent:#C74416;--k-on-accent:#FFFFFF;}
 [data-k-product="gelar"]{--k-accent:#141414;--k-on-accent:#FFF4E1;}
@@ -58,7 +138,7 @@
 .k-btn--hero{--k-btn-h:52px;--k-btn-fs:18px}
 .k-btn--compact{--k-btn-h:36px;--k-btn-fs:14px}
 
-/* Red fills with white text sit on red-700 (5.7:1) at every size; red-500 is 4.1:1 (v0.1.1). */
+/* Red fills with white text sit on red-700, action red in v0.2 (5.9:1), at every size; red-500, signal red, is 4.1:1 (v0.1.1). */
 .k-btn--primary{--k-btn-bg:var(--k-red-700);--k-btn-fg:#FFFFFF}
 .k-btn--secondary{--k-btn-bg:transparent;--k-btn-fg:var(--k-ink);--k-btn-bd:var(--k-ink)}
 .k-btn--ghost{--k-btn-bg:transparent;--k-btn-fg:var(--k-ink)}
@@ -98,10 +178,10 @@
 /* Footer strip and wordmark. Self-scoped: declares the tokens it needs on the element,
    so it works without tokens.css (FanHub, DS-2). The font follows --k-font when the page
    sets it (a framework font loader names the family itself), else "Outfit".
-   White on red-500 is 4.1:1, so every text here is large: 19 px bold and up (v0.1.1).
+   White on signal red (v0.2, the old red-500 role) is 4.1:1, so every text here is large: 19 px bold and up (v0.1.1).
    --k-strip-max and --k-strip-pad let a site line the strip up with its own container. */
 k-footer-strip,.k-footer-strip{
-  --k-strip-bg:#EE2F42;--k-strip-fg:#FFFFFF;
+  --k-strip-bg:#ED3341;--k-strip-fg:#FFFFFF;
   --k-strip-font:var(--k-font,"Outfit",system-ui,sans-serif);
   display:block;width:100%;box-sizing:border-box;
   background:var(--k-strip-bg);color:var(--k-strip-fg);font-family:var(--k-strip-font);
@@ -121,7 +201,7 @@ k-footer-strip,.k-footer-strip{
 k-card-viewer{display:block;position:relative;max-width:var(--k-cv-max,100%);margin-inline:auto;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 k-card-viewer:not(:defined)>img{display:block;width:100%;height:auto;border-radius:var(--k-radius-card,12px)}
 k-card-viewer[role="button"]{cursor:pointer}
-k-card-viewer:focus-visible{outline:3px solid var(--k-red-800,#B0182A);outline-offset:4px;border-radius:var(--k-radius-card,12px)}
+k-card-viewer:focus-visible{outline:3px solid var(--k-red-800,#A51B2B);outline-offset:4px;border-radius:var(--k-radius-card,12px)}
 .k-cv__stage{perspective:1000px}
 .k-cv__card{position:relative;transform-style:preserve-3d;
   transform:rotateX(var(--k-rx,0deg)) rotateY(calc(var(--k-ry,0deg) + var(--k-flip,0deg)));

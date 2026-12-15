@@ -1,4 +1,4 @@
-declare const colourNames: readonly ["red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted", "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent"];
+declare const colourNames: readonly ["red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted", "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent", "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait"];
 declare const houseKitPreset: {
     theme: {
         extend: {

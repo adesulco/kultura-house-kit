@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0
+
+Tokens for the store and grading redesign (Phase B1). Colour from Ade's decision of 15 December 2026 (R2, the warm KULT v2 base the brand hub chose on 8 December 2026); type, sizes and motion from the store and grading direction approved the same day. The shared shell ships with grading R5 on Tuesday 19 January 2027. Products on v0.1.4 keep it until they move their pin.
+
+- One token source, `src/tokens.ts`, written out three ways by the build: `tokens.css`, a Tailwind 4 theme (`theme.css`, an `@theme inline` block) and a Nuxt UI 4 theme (`nuxt-ui.css` plus `nuxtUiAppConfig` for `app.config.ts`), the staff look for back offices (SB-4). A test fails if a committed file differs from the source.
+- New colour tokens: paper, card, bone, ink, ink-quiet, action, action-press, signal, line, field-border, good, wait. New type, size and motion tokens, and the reduced-motion values, are listed in the README.
+- Retired colours (in `RETIRED_COLOURS`, written here without # so the kit's own sweep passes): the reds `EE2F42`, `C81E2F`, `C81E30`, `B0182A`, `A81828`, `9E1624` and the greys `6E6E76`, `999999`. `tests/retired-colours.test.ts` sweeps every tracked file, `dist/` included. `scripts/check-retired-colours.mjs` is the same check as one file for product repos to copy, and is attached to the release with `theme.css` and `nuxt-ui.css`.
+- `contrastPairs` lists every text, icon and border pair of the direction doc; the tests hold text to 4.5:1 and icons and borders to 3:1.
+- PROVISIONAL values, each with a question in STATUS.md: action-press (Q-HK-1), spacing (Q-HK-2), layers (Q-HK-3), the reveal curve (Q-HK-4), the Nuxt UI palettes (Q-HK-5), error and info colour in Nuxt UI (Q-HK-6), staff look surfaces and radius (Q-HK-7). Q-HK-8 (desktop type scale), Q-HK-9 (footer strip band) and Q-HK-10 (component sizes) ship no new value.
+
+What changes for current users when they move their pin from v0.1.4:
+
+- Every v0.1 token name and product preset is kept, but the colour names now carry v0.2 values: `--k-red-500` is signal red `#ED3341`, `--k-red-700` action red `#C21F32`, `--k-red-800` action-press `#A51B2B`, `--k-ink` `#151716`, `--k-paper` `#F7F4F0` (no longer white: use `--k-card` for white), `--k-surface` bone `#EDE9DE`, `--k-line` `#D6D1C4`, `--k-muted` quiet ink `#5F5E5A`, `--k-amber-text` wait `#9A5B00`, `--k-green` good `#1F7A4D`. The same holds for the JS `tokens` object, the Tailwind 3 preset and the vendored `kultura-house-kit.css`.
+- The kultura, kult and kios presets set `--k-accent` to signal red; red buttons fill with action red. The footer strip band is signal red. FanCon, FloorPass, Gelar and FanGir presets are unchanged.
+- `legacyColourMap` now maps every retired colour to its v0.2 token name.
+- TypeScript: `tokens` is now `Record<TokenName, string>`; its values are no longer literal types.
+- Nuxt UI back offices are light only: set `ui: { colorMode: false }` in `nuxt.config.ts`.
+- The Tailwind 3 preset (`@kultura/house-kit/tailwind`) still works and gains the v0.2 colours. Tailwind 4 users import `theme.css` instead.
+- Not changed in this release: the type classes (`.k-display` to `.k-label`), button heights, the card viewer's default tilt of 8 degrees (the doc says 6, now `--k-tilt-max`) and the v0.1 motion tokens. They move with the shared shell (Q-HK-10).
+
 ## 0.1.4
 
 - House rule, in the README "Do not" list: no arrow glyphs on any Kultura site; a link that leaves a site says where it goes in words (Ade, D10, 19 November 2026, FanCon web decisions of that date). A chevron used as an arrow counts; a small triangle, which marks a control that opens or sorts, does not.

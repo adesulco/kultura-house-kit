@@ -26,7 +26,7 @@ test("compact accent buttons follow their own product row", async ({ page }) => 
   const bg = (product: string) => page.locator(`[data-k-product="${product}"] .k-btn--compact`).evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(await bg("fancon")).toBe("rgb(239, 255, 66)");
   expect(await bg("floorpass")).toBe("rgb(199, 68, 22)");
-  expect(await bg("kult")).toBe("rgb(200, 30, 47)");
+  expect(await bg("kult")).toBe("rgb(194, 31, 50)"); // action red, v0.2
 });
 
 test("footer strip renders in Bahasa and English", async ({ page }) => {
@@ -38,7 +38,7 @@ test("footer strip renders in Bahasa and English", async ({ page }) => {
   await expect(page.locator("#strip-id").getByRole("link", { name: "Kultura Store", exact: true })).toHaveCount(1);
   await expect(page.locator("#strip-id .k-footer-strip__entity")).toHaveText("PT Kios Gemar Kreasi");
   const bg = await page.locator("#strip-id").evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(bg).toBe("rgb(238, 47, 66)");
+  expect(bg).toBe("rgb(237, 51, 65)"); // signal red, v0.2
 });
 
 for (const id of ["card", "slab"]) {

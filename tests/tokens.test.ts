@@ -1,32 +1,115 @@
 import { readFileSync } from "node:fs";
+import postcss from "postcss";
 import { describe, expect, it } from "vitest";
-import { productPresets, tokens } from "../src/tokens";
+import { emitNuxtUiCss, emitTailwindTheme, emitTokensCss } from "../src/emit";
+import { nuxtUiAppConfig, nuxtUiAppConfigProvisional, nuxtUiVariables } from "../src/nuxt-ui";
+import { KIT_VERSION, productPresets, provisionalTokens, tokenDefinitions, tokens, type TokenName } from "../src/tokens";
 
 const css = readFileSync("src/css/tokens.css", "utf8");
 const rootBlock = /:root\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
 const declared = (block: string) =>
   Object.fromEntries(Array.from(block.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/--k-([\w-]+):([^;]+);/g), (m) => [m[1], (m[2] ?? "").trim()]));
+const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { version: string; exports: Record<string, unknown> };
+const status = readFileSync("STATUS.md", "utf8");
+
+describe("one token source", () => {
+  it("is the version in package.json", () => {
+    expect(KIT_VERSION).toBe(pkg.version);
+    expect(pkg.version).toBe("0.2.0");
+  });
+
+  it("emits the committed tokens.css, theme.css and nuxt-ui.css exactly", () => {
+    expect(readFileSync("src/css/tokens.css", "utf8")).toBe(emitTokensCss());
+    expect(readFileSync("src/css/theme.css", "utf8")).toBe(emitTailwindTheme());
+    expect(readFileSync("src/css/nuxt-ui.css", "utf8")).toBe(emitNuxtUiCss());
+  });
+
+  it("ships the three files in dist with tokens.css inlined", () => {
+    expect(readFileSync("dist/tokens.css", "utf8")).toBe(css.trimEnd() + "\n");
+    for (const f of ["theme", "nuxt-ui"]) {
+      const built = readFileSync(`dist/${f}.css`, "utf8");
+      expect(built, f).toContain(css.trim());
+      expect(built, f).not.toContain('@import "./tokens.css"');
+    }
+    expect(pkg.exports["./theme.css"]).toBe("./dist/theme.css");
+    expect(pkg.exports["./nuxt-ui.css"]).toBe("./dist/nuxt-ui.css");
+  });
+
+  it("parses as CSS", () => {
+    for (const f of ["tokens", "theme", "nuxt-ui"]) expect(() => postcss.parse(readFileSync(`dist/${f}.css`, "utf8")), f).not.toThrow();
+  });
+});
 
 describe("tokens.css", () => {
   const root = declared(rootBlock);
 
-  it("declares every token with the exact v0.1 value", () => {
-    for (const [name, value] of Object.entries(tokens)) expect(root[name], name).toBe(value);
+  it("declares every token: its value, or var() of the v0.2 colour for a v0.1 name", () => {
+    for (const [name, def] of Object.entries(tokenDefinitions)) {
+      expect(root[name], name).toBe(def.aliasOf ? `var(--k-${def.aliasOf})` : def.value);
+    }
   });
 
-  it("declares nothing that the JS mirror lacks, apart from the accent slot", () => {
-    const extra = Object.keys(root).filter((k) => !(k in tokens));
-    expect(extra.sort()).toEqual(["accent", "on-accent"]);
+  it("resolves every v0.1 name to a v0.2 colour", () => {
+    expect(tokens["red-500"]).toBe(tokens.signal);
+    expect(tokens["red-700"]).toBe(tokens.action);
+    expect(tokens["red-800"]).toBe(tokens["action-press"]);
+    expect(tokens.surface).toBe(tokens.bone);
+    expect(tokens.muted).toBe(tokens["ink-quiet"]);
+    expect(tokens["amber-text"]).toBe(tokens.wait);
+    expect(tokens.green).toBe(tokens.good);
+  });
+
+  it("keeps every v0.1 name", () => {
+    const v01 = ["red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted", "amber-text", "amber-tint", "amber-line", "green", "green-tint", "font", "mono", "radius-pill", "radius-console", "radius-card", "fast", "base", "slow", "ease"];
+    for (const n of v01) expect(root[n], n).toBeDefined();
     expect(root.accent).toBe("var(--k-red-500)");
     expect(root["on-accent"]).toBe("#FFFFFF");
   });
 
-  it("matches the build prompt values that are named final", () => {
-    expect(tokens["red-500"]).toBe("#EE2F42");
-    expect(tokens["red-700"]).toBe("#C81E2F");
-    expect(tokens["red-800"]).toBe("#B0182A");
-    expect(tokens.muted).toBe("#6E6E76");
-    expect(tokens.ease).toBe("cubic-bezier(.2,.7,.2,1)");
+  it("declares nothing that the source lacks, apart from the accent slot", () => {
+    const extra = Object.keys(root).filter((k) => !(k in tokens));
+    expect(extra.sort()).toEqual(["accent", "on-accent"]);
+  });
+
+  it("carries the colours Ade decided on 15 December 2026 (R2)", () => {
+    expect({
+      paper: tokens.paper, card: tokens.card, bone: tokens.bone, ink: tokens.ink, quiet: tokens["ink-quiet"],
+      action: tokens.action, signal: tokens.signal, line: tokens.line, field: tokens["field-border"], good: tokens.good, wait: tokens.wait,
+    }).toEqual({
+      paper: "#F7F4F0", card: "#FFFFFF", bone: "#EDE9DE", ink: "#151716", quiet: "#5F5E5A",
+      action: "#C21F32", signal: "#ED3341", line: "#D6D1C4", field: "#857F73", good: "#1F7A4D", wait: "#9A5B00",
+    });
+  });
+
+  it("carries the type, size and motion values of the direction doc", () => {
+    expect(["display", "title", "section", "body", "label", "caption"].map((s) => tokens[`text-${s}` as TokenName])).toEqual(["34px", "28px", "22px", "17px", "15px", "13px"]);
+    expect([tokens["text-floor-phone"], tokens["text-floor-desktop"]]).toEqual(["13px", "12px"]);
+    expect([tokens["tracking-display"], tokens["tracking-label"]]).toEqual(["-0.01em", "0.01em"]);
+    expect(tokens["num-price"]).toBe("tabular-nums");
+    expect([tokens["header-h"], tokens.target, tokens["btn-primary-h-phone"], tokens["btn-primary-h"], tokens["radius-pill"]]).toEqual(["56px", "44px", "48px", "44px", "9999px"]);
+    expect([tokens.press, tokens.release, tokens["ease-standard"]]).toEqual(["80ms", "120ms", "cubic-bezier(0.2, 0, 0, 1)"]);
+    expect([tokens.shared, tokens["sheet-open"], tokens["sheet-close"], tokens["ease-sheet-close"]]).toEqual(["280ms", "320ms", "220ms", "cubic-bezier(0.4, 0, 1, 1)"]);
+    expect([tokens["reveal-turn"], tokens["reveal-settle"], tokens["fade-reduced"], tokens["press-scale"], tokens["tilt-max"]]).toEqual(["600ms", "200ms", "120ms", "0.97", "6deg"]);
+  });
+
+  it("opens sheets on a spring that never overshoots and ends at rest", () => {
+    const pts = /^linear\((.*)\)$/.exec(tokens["ease-sheet-open"])?.[1]?.split(",").map(Number) ?? [];
+    expect(pts.length).toBeGreaterThan(8);
+    expect(pts[0]).toBe(0);
+    expect(pts.at(-1)).toBe(1);
+    for (let i = 1; i < pts.length; i++) {
+      expect(pts[i]!).toBeGreaterThanOrEqual(pts[i - 1]!);
+      expect(pts[i]!).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("turns every transition into a 120 ms cross-fade under reduced motion", () => {
+    const reduced = declared(/@media \(prefers-reduced-motion:reduce\)\{:root\{([\s\S]*?)\}\}/.exec(css)?.[1] ?? "");
+    for (const n of ["shared", "sheet-open", "sheet-close", "reveal-settle"]) expect(reduced[n], n).toBe("120ms");
+    expect(reduced["reveal-turn"]).toBe("0ms");
+    expect(reduced["press-scale"]).toBe("1");
+    expect(reduced["tilt-max"]).toBe("0deg");
+    expect(reduced["ease-sheet-open"]).toBe("linear");
   });
 
   it("sets each product preset in CSS to the JS preset", () => {
@@ -42,8 +125,72 @@ describe("tokens.css", () => {
       expect(d["on-accent"], product).toBe(preset.onAccent);
     }
   });
+});
 
-  it("ships dist/tokens.css byte for byte", () => {
-    expect(readFileSync("dist/tokens.css", "utf8")).toBe(css.trimEnd() + "\n");
+describe("PROVISIONAL values", () => {
+  const ids = new Set([
+    ...Object.values(provisionalTokens),
+    ...Object.values(nuxtUiVariables).flatMap((v) => (v.provisional ? [v.provisional] : [])),
+    nuxtUiAppConfigProvisional,
+  ]);
+
+  it("are marked in the emitted files", () => {
+    for (const [name, id] of Object.entries(provisionalTokens)) expect(css, name).toMatch(new RegExp(`--k-${name}:[^;]+; /\\*[^*]*PROVISIONAL ${id}`));
+  });
+
+  it("each have a question filed in STATUS.md", () => {
+    expect(ids.size).toBeGreaterThan(0);
+    for (const id of ids) expect(status, id).toMatch(new RegExp(`\\*\\*${id}\\*\\*`));
+  });
+});
+
+describe("Tailwind 4 theme", () => {
+  const theme = readFileSync("src/css/theme.css", "utf8");
+  const block = /@theme inline\{([\s\S]*?)\n\}/.exec(theme)?.[1] ?? "";
+
+  it("maps every colour, both names, to a utility", () => {
+    for (const [name, def] of Object.entries(tokenDefinitions)) {
+      if (def.group === "colour" || def.group === "alias") expect(block, name).toContain(`--color-k-${name}:var(--k-${name});`);
+    }
+    expect(block).toContain("--color-k-accent:var(--k-accent);");
+  });
+
+  it("maps fonts, the type scale with its tracking, radii and easings", () => {
+    for (const line of [
+      "--font-k:var(--k-font);", "--font-k-mono:var(--k-mono);",
+      "--text-k-display:var(--k-text-display);", "--text-k-display--letter-spacing:var(--k-tracking-display);",
+      "--text-k-label--letter-spacing:var(--k-tracking-label);", "--text-k-caption:var(--k-text-caption);",
+      "--radius-k-pill:var(--k-radius-pill);", "--ease-k-standard:var(--k-ease-standard);", "--ease-k-sheet-open:var(--k-ease-sheet-open);",
+      "--spacing-k-header-h:var(--k-header-h);", "--breakpoint-k-desktop:640px;",
+    ]) expect(block, line).toContain(line);
+  });
+});
+
+describe("Nuxt UI theme", () => {
+  const nuxt = readFileSync("src/css/nuxt-ui.css", "utf8");
+
+  it("sets the semantic variables Nuxt UI 4 reads to kit tokens", () => {
+    for (const v of ["--ui-primary", "--ui-text", "--ui-text-muted", "--ui-text-dimmed", "--ui-bg", "--ui-bg-elevated", "--ui-border", "--ui-border-accented", "--ui-radius"]) {
+      expect(nuxtUiVariables[v], v).toBeDefined();
+      expect(nuxt, v).toContain(`${v}:${nuxtUiVariables[v]!.value};`);
+    }
+    expect(nuxtUiVariables["--ui-primary"]!.value).toBe("var(--k-action)");
+    expect(nuxtUiVariables["--ui-text"]!.value).toBe("var(--k-ink)");
+    expect(nuxtUiVariables["--ui-text-muted"]!.value).toBe("var(--k-ink-quiet)");
+  });
+
+  it("points every var() at a token the kit declares", () => {
+    for (const [prop, v] of Object.entries(nuxtUiVariables)) {
+      for (const m of v.value.matchAll(/var\(--k-([\w-]+)\)/g)) expect(m[1]! in tokens, `${prop} reads --k-${m[1]}`).toBe(true);
+    }
+  });
+
+  it("never colours errors red (house rule)", () => {
+    expect(nuxtUiVariables["--ui-error"]!.value).not.toMatch(/action|signal|red/);
+    expect(nuxtUiAppConfig.ui.colors.error).not.toBe("red");
+  });
+
+  it("gives app.config the colour aliases Nuxt UI expects", () => {
+    expect(Object.keys(nuxtUiAppConfig.ui.colors).sort()).toEqual(["error", "info", "neutral", "primary", "secondary", "success", "warning"]);
   });
 });

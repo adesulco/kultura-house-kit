@@ -30,4 +30,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             dist/kultura-house-kit.css dist/kultura-house-kit.js dist/tokens.css dist/ecosystem.json \
+            dist/theme.css dist/nuxt-ui.css scripts/check-retired-colours.mjs \
             --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md --verify-tag

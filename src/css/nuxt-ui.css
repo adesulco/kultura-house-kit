@@ -1,0 +1,29 @@
+/* @kultura/house-kit Nuxt UI 4 theme v0.2.0, the staff look (SB-4). Generated from src/tokens.ts by scripts/build-css.mjs. Edit that file, not this one.
+   Import after Nuxt UI: @import "tailwindcss"; @import "@nuxt/ui"; @import "@kultura/house-kit/nuxt-ui.css";
+   and spread nuxtUiAppConfig into app.config.ts. Light only: set ui: { colorMode: false } in nuxt.config.ts. */
+@import "./tokens.css";
+:root{
+  --ui-primary:var(--k-action);
+  --ui-secondary:var(--k-ink);
+  --ui-success:var(--k-good);
+  --ui-warning:var(--k-wait);
+  --ui-error:var(--k-ink); /* PROVISIONAL Q-HK-6 */
+  --ui-info:var(--k-ink); /* PROVISIONAL Q-HK-6 */
+  --ui-text-dimmed:var(--k-ink-quiet);
+  --ui-text-muted:var(--k-ink-quiet);
+  --ui-text-toned:var(--k-ink-quiet);
+  --ui-text:var(--k-ink);
+  --ui-text-highlighted:var(--k-ink);
+  --ui-text-inverted:var(--k-card);
+  --ui-bg:var(--k-card); /* PROVISIONAL Q-HK-7 */
+  --ui-bg-muted:var(--k-paper); /* PROVISIONAL Q-HK-7 */
+  --ui-bg-elevated:var(--k-paper); /* PROVISIONAL Q-HK-7 */
+  --ui-bg-accented:var(--k-bone); /* PROVISIONAL Q-HK-7 */
+  --ui-bg-inverted:var(--k-ink);
+  --ui-border:var(--k-line);
+  --ui-border-muted:var(--k-line);
+  --ui-border-accented:var(--k-field-border);
+  --ui-border-inverted:var(--k-ink);
+  --ui-radius:0.25rem; /* PROVISIONAL Q-HK-7 */
+  --ui-header-height:var(--k-header-h);
+}

@@ -2,10 +2,10 @@
 /* Footer strip and wordmark. Self-scoped: declares the tokens it needs on the element,
    so it works without tokens.css (FanHub, DS-2). The font follows --k-font when the page
    sets it (a framework font loader names the family itself), else "Outfit".
-   White on red-500 is 4.1:1, so every text here is large: 19 px bold and up (v0.1.1).
+   White on signal red (v0.2, the old red-500 role) is 4.1:1, so every text here is large: 19 px bold and up (v0.1.1).
    --k-strip-max and --k-strip-pad let a site line the strip up with its own container. */
 k-footer-strip,.k-footer-strip{
-  --k-strip-bg:#EE2F42;--k-strip-fg:#FFFFFF;
+  --k-strip-bg:#ED3341;--k-strip-fg:#FFFFFF;
   --k-strip-font:var(--k-font,"Outfit",system-ui,sans-serif);
   display:block;width:100%;box-sizing:border-box;
   background:var(--k-strip-bg);color:var(--k-strip-fg);font-family:var(--k-strip-font);

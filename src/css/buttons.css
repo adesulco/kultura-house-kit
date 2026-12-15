@@ -13,7 +13,7 @@
 .k-btn--hero{--k-btn-h:52px;--k-btn-fs:18px}
 .k-btn--compact{--k-btn-h:36px;--k-btn-fs:14px}
 
-/* Red fills with white text sit on red-700 (5.7:1) at every size; red-500 is 4.1:1 (v0.1.1). */
+/* Red fills with white text sit on red-700, action red in v0.2 (5.9:1), at every size; red-500, signal red, is 4.1:1 (v0.1.1). */
 .k-btn--primary{--k-btn-bg:var(--k-red-700);--k-btn-fg:#FFFFFF}
 .k-btn--secondary{--k-btn-bg:transparent;--k-btn-fg:var(--k-ink);--k-btn-bd:var(--k-ink)}
 .k-btn--ghost{--k-btn-bg:transparent;--k-btn-fg:var(--k-ink)}
