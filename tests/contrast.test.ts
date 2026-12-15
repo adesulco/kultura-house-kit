@@ -41,6 +41,10 @@ describe("every pair the direction doc lists (15 December 2026)", () => {
     expect(contrastRatio(tokens.signal, "#FFFFFF")).toBeCloseTo(4.1, 1);
   });
 
+  it("keeps the UD-03 warning text at AAA (7:1) on its tint, paper and card", () => {
+    for (const bg of ["amber-tint", "paper", "card"] as const) expect(contrastRatio(tokens["warning-text-aaa"], tokens[bg]), bg).toBeGreaterThanOrEqual(7);
+  });
+
   it("leaves the line colour decorative", () => {
     expect(contrastRatio(tokens.line, tokens.paper)).toBeLessThan(AA_LARGE);
   });

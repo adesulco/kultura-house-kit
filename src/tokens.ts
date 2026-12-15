@@ -60,6 +60,8 @@ const definitions = {
   "amber-tint": { value: "#FFF4DE", group: "colour", use: "warning band behind wait text (v0.1)" },
   "amber-line": { value: "#F2DCA8", group: "colour", use: "warning band border (v0.1)" },
   "green-tint": { value: "#E9F8EF", group: "colour", use: "success band behind good text (v0.1)" },
+  // UD-03 (GL-FINAL-07): AAA warning text for older readers, used by Gelar and Loyalty.
+  "warning-text-aaa": { value: "#6B4500", group: "colour", use: "warning text at AAA (UD-03), Gelar and Loyalty" },
 
   // v0.1 names, kept so v0.1 markup keeps working. Each points at its v0.2 colour.
   "red-500": { value: "", group: "alias", aliasOf: "signal", use: "v0.1 name: fills, large type, ecosystem strip" },
@@ -180,6 +182,9 @@ export const contrastPairs: readonly ContrastPair[] = [
   { fg: "wait", bg: "paper", kind: "text", doc: 5.0 },
   { fg: "wait", bg: "card", kind: "text" },
   { fg: "wait", bg: "amber-tint", kind: "text" },
+  { fg: "warning-text-aaa", bg: "amber-tint", kind: "text" },
+  { fg: "warning-text-aaa", bg: "paper", kind: "text" },
+  { fg: "warning-text-aaa", bg: "card", kind: "text" },
   { fg: "ink", bg: "paper", kind: "icon" },
   { fg: "ink", bg: "card", kind: "icon" },
   { fg: "ink", bg: "bone", kind: "icon" },

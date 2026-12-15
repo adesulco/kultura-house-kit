@@ -20,6 +20,7 @@
   --k-amber-tint:#FFF4DE; /* warning band behind wait text (v0.1) */
   --k-amber-line:#F2DCA8; /* warning band border (v0.1) */
   --k-green-tint:#E9F8EF; /* success band behind good text (v0.1) */
+  --k-warning-text-aaa:#6B4500; /* warning text at AAA (UD-03), Gelar and Loyalty */
   /* v0.1 names, kept: each points at its v0.2 colour */
   --k-red-500:var(--k-signal); /* v0.1 name: fills, large type, ecosystem strip */
   --k-red-700:var(--k-action); /* v0.1 name: links, red button fills */
@@ -125,6 +126,7 @@
   --color-k-amber-tint:var(--k-amber-tint);
   --color-k-amber-line:var(--k-amber-line);
   --color-k-green-tint:var(--k-green-tint);
+  --color-k-warning-text-aaa:var(--k-warning-text-aaa);
   --color-k-red-500:var(--k-red-500);
   --color-k-red-700:var(--k-red-700);
   --color-k-red-800:var(--k-red-800);

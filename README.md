@@ -72,6 +72,7 @@ v0.2 tokens come from one source, `src/tokens.ts`, which the build writes out th
 | `--k-field-border` | `#857F73` | Inputs and checkboxes | 3.6:1 on paper |
 | `--k-good` | `#1F7A4D` | "Tersedia", "Lunas", grades back | 4.9:1 on paper |
 | `--k-wait` | `#9A5B00` | "Menunggu pembayaran", "Di PSA" | 5.0:1 on paper |
+| `--k-warning-text-aaa` | `#6B4500` | Warning text at AAA for older readers (UD-03; Gelar, Loyalty). `--k-amber-text` is wait | 7.8:1 on amber tint, 7.7:1 on paper |
 | `--k-amber-tint` / `-line`, `--k-green-tint` | `#FFF4DE` / `#F2DCA8`, `#E9F8EF` | Status bands (v0.1 values) | wait and good text pass on their tints |
 
 Good and wait text fall under 4.5:1 on bone, so status words sit on paper, card or their tint. Never red for form errors: wait for warnings, ink for validation text. `tests/contrast.test.ts` checks every text pair at 4.5:1 and every icon and border pair at 3:1 (`contrastPairs`).

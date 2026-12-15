@@ -81,6 +81,11 @@ describe("tokens.css", () => {
     });
   });
 
+  it("keeps the UD-03 AAA warning text under its own name, apart from wait (R2)", () => {
+    expect(tokens["warning-text-aaa"]).toBe("#6B4500");
+    expect(tokens["amber-text"]).toBe(tokens.wait);
+  });
+
   it("carries the type, size and motion values of the direction doc", () => {
     expect(["display", "title", "section", "body", "label", "caption"].map((s) => tokens[`text-${s}` as TokenName])).toEqual(["34px", "28px", "22px", "17px", "15px", "13px"]);
     expect([tokens["text-floor-phone"], tokens["text-floor-desktop"]]).toEqual(["13px", "12px"]);

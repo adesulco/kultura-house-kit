@@ -16,6 +16,7 @@ What changes for current users when they move their pin from v0.1.4:
 
 - Every v0.1 token name and product preset is kept, but the colour names now carry v0.2 values: `--k-red-500` is signal red `#ED3341`, `--k-red-700` action red `#C21F32`, `--k-red-800` action-press `#A11A2A`, `--k-ink` `#151716`, `--k-paper` `#F7F4F0` (no longer white: use `--k-card` for white), `--k-surface` bone `#EDE9DE`, `--k-line` `#D6D1C4`, `--k-muted` quiet ink `#5F5E5A`, `--k-amber-text` wait `#9A5B00`, `--k-green` good `#1F7A4D`. The same holds for the JS `tokens` object, the Tailwind 3 preset and the vendored `kultura-house-kit.css`.
 - The kultura, kult and kios presets set `--k-accent` to signal red; red buttons fill with action red. The footer strip band is signal red. FanCon, FloorPass, Gelar and FanGir presets are unchanged.
+- `--k-amber-text` follows R2 to wait `#9A5B00`. The AAA warning text `#6B4500` from UD-03 (GL-FINAL-07, open PR #27) is kept under its own name, `--k-warning-text-aaa`, because Gelar and Loyalty use it (7.8:1 on amber tint, 7.7:1 on paper). Products that want AAA warning text use that token.
 - `legacyColourMap` now maps every retired colour to its v0.2 token name.
 - TypeScript: `tokens` is now `Record<TokenName, string>`; its values are no longer literal types.
 - Nuxt UI back offices are light only: set `ui: { colorMode: false }` in `nuxt.config.ts`.

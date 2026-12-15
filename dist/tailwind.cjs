@@ -24,7 +24,8 @@ var colourNames = [
   "signal",
   "field-border",
   "good",
-  "wait"
+  "wait",
+  "warning-text-aaa"
 ];
 var fontSize = (size, lineHeight, extra = {}) => [size, { lineHeight, ...extra }];
 var houseKitPreset = {

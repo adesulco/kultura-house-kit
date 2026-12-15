@@ -5,7 +5,7 @@ const colourNames = [
   "red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted",
   "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent",
   // v0.2
-  "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait",
+  "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait", "warning-text-aaa",
 ] as const;
 
 const fontSize = (size: string, lineHeight: string, extra: Record<string, string> = {}) =>

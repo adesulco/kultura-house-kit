@@ -94,6 +94,11 @@ declare const definitions: {
         readonly group: "colour";
         readonly use: "success band behind good text (v0.1)";
     };
+    readonly "warning-text-aaa": {
+        readonly value: "#6B4500";
+        readonly group: "colour";
+        readonly use: "warning text at AAA (UD-03), Gelar and Loyalty";
+    };
     readonly "red-500": {
         readonly value: "";
         readonly group: "alias";
@@ -570,7 +575,7 @@ declare function renderFooterStripInner(model: FooterStripModel): string;
 /** Full element markup, ready for server rendering. */
 declare function renderFooterStripHTML(opts?: FooterStripOptions): string;
 
-declare const colourNames: readonly ["red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted", "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent", "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait"];
+declare const colourNames: readonly ["red-500", "red-700", "red-800", "ink", "paper", "surface", "line", "muted", "amber-text", "amber-tint", "amber-line", "green", "green-tint", "accent", "on-accent", "card", "bone", "ink-quiet", "action", "action-press", "signal", "field-border", "good", "wait", "warning-text-aaa"];
 declare const houseKitPreset: {
     theme: {
         extend: {
