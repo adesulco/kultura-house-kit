@@ -718,7 +718,12 @@ interface FooterStripOptions {
     entity?: string | null;
     /** "id" (default) or "en". */
     lang?: string | null;
+    /** "bone" puts the strip on bone with ink text (store and grading, Q-HK-9). Default: signal red. */
+    band?: string | null;
 }
+/** Strip bands other than the signal red default. */
+type FooterStripBand = "bone";
+declare function normaliseBand(band: string | null | undefined): FooterStripBand | null;
 interface FooterStripModel {
     lang: "id" | "en";
     line: string;
@@ -799,5 +804,5 @@ declare function cardViewerHostAttributes(o: CardViewerMarkupOptions): Record<st
 /** The whole element as an HTML string, for templates that cannot run React. */
 declare function renderCardViewerHTML(o: CardViewerMarkupOptions): string;
 
-export { AA_LARGE, AA_TEXT, BUTTON_SHAPES, BUTTON_SIZES, BUTTON_VARIANTS, KIT_VERSION, PROSE_FILE, RETIRED_COLOURS, SHADES, actionScale, buttonClass, cardViewerHostAttributes, contrastPairs, contrastRatio, ecosystemLinks, emitNuxtUiCss, emitTailwindTheme, emitTokensCss, findRetiredColours, footerStripModel, hexToRgb, houseKitPreset, legacyColourMap, mix, neutralScale, normaliseLang, notForText, nuxtUiAppConfig, nuxtUiAppConfigDecision, nuxtUiPageBackground, nuxtUiVariables, productPresets, provisionalTokens, relativeLuminance, renderCardViewerHTML, renderCardViewerInner, renderFooterStripHTML, renderFooterStripInner, tokenDefinitions, tokens };
-export type { AccentPreset, ButtonClassOptions, ButtonShape, ButtonSize, ButtonVariant, CardViewerMarkupOptions, ContrastPair, EcosystemLink, FindRetiredOptions, FooterStripModel, FooterStripOptions, NuxtUiVariable, ProductKey, RetiredColour, RetiredColourFinding, Shade, TokenDef, TokenGroup, TokenName };
+export { AA_LARGE, AA_TEXT, BUTTON_SHAPES, BUTTON_SIZES, BUTTON_VARIANTS, KIT_VERSION, PROSE_FILE, RETIRED_COLOURS, SHADES, actionScale, buttonClass, cardViewerHostAttributes, contrastPairs, contrastRatio, ecosystemLinks, emitNuxtUiCss, emitTailwindTheme, emitTokensCss, findRetiredColours, footerStripModel, hexToRgb, houseKitPreset, legacyColourMap, mix, neutralScale, normaliseBand, normaliseLang, notForText, nuxtUiAppConfig, nuxtUiAppConfigDecision, nuxtUiPageBackground, nuxtUiVariables, productPresets, provisionalTokens, relativeLuminance, renderCardViewerHTML, renderCardViewerInner, renderFooterStripHTML, renderFooterStripInner, tokenDefinitions, tokens };
+export type { AccentPreset, ButtonClassOptions, ButtonShape, ButtonSize, ButtonVariant, CardViewerMarkupOptions, ContrastPair, EcosystemLink, FindRetiredOptions, FooterStripBand, FooterStripModel, FooterStripOptions, NuxtUiVariable, ProductKey, RetiredColour, RetiredColourFinding, Shade, TokenDef, TokenGroup, TokenName };

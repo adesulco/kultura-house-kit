@@ -12,7 +12,7 @@ import {
   sheenFromTilt,
   tiltFromOrientation,
   tiltFromPointer
-} from "./chunk-SE6RRDOW.js";
+} from "./chunk-HBCEFKG4.js";
 
 // src/elements/card-viewer.ts
 var HTMLElementBase = typeof HTMLElement === "undefined" ? class {

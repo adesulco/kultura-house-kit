@@ -45,6 +45,7 @@ function buttonClass({ size = "default", variant = "primary", shape = "pill", mo
 var ecosystem_default = [
   { key: "kult", label: "KULT", href: "https://kult.co.id" },
   { key: "kios", label: "Kultura Store", href: "https://kioskultura.com" },
+  { key: "grading", label: "Kultura Grading", href: "https://grade.kioskultura.com" },
   { key: "fangir", label: "FanGir", href: "https://fangir.com" },
   { key: "fancon", label: "FanCon", href: "https://fancon.id" },
   { key: "floorpass", label: "FloorPass", href: "https://floorpass.co" },
@@ -54,6 +55,9 @@ var ecosystem_default = [
 ];
 
 // src/footer-model.ts
+function normaliseBand(band) {
+  return band?.trim().toLowerCase() === "bone" ? "bone" : null;
+}
 var ecosystemLinks = ecosystem_default;
 var COPY = {
   id: { line: "Bagian dari ekosistem Kultura", navLabel: "Ekosistem Kultura" },
@@ -632,11 +636,11 @@ function defineElements() {
 
 // react/index.tsx
 var import_jsx_runtime = require("react/jsx-runtime");
-function FooterStrip({ current, entity, lang = "id", className }) {
+function FooterStrip({ current, entity, lang = "id", band, className }) {
   const m = footerStripModel({ current, entity, lang });
   return (0, import_react.createElement)(
     "k-footer-strip",
-    { class: ["k-footer-strip", className].filter(Boolean).join(" "), current, entity: m.entity ?? void 0, lang: m.lang },
+    { class: ["k-footer-strip", className].filter(Boolean).join(" "), current, entity: m.entity ?? void 0, lang: m.lang, band: normaliseBand(band) ?? void 0 },
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "k-footer-strip__inner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "k-footer-strip__line", children: m.line }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "k-footer-strip__nav", "aria-label": m.navLabel, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "k-footer-strip__links", children: m.links.map((l) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "k-footer-strip__link", href: l.href, children: l.label }) }, l.key)) }) }),

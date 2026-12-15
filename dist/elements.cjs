@@ -482,6 +482,7 @@ function defineCardViewer(registry = globalThis.customElements) {
 var ecosystem_default = [
   { key: "kult", label: "KULT", href: "https://kult.co.id" },
   { key: "kios", label: "Kultura Store", href: "https://kioskultura.com" },
+  { key: "grading", label: "Kultura Grading", href: "https://grade.kioskultura.com" },
   { key: "fangir", label: "FanGir", href: "https://fangir.com" },
   { key: "fancon", label: "FanCon", href: "https://fancon.id" },
   { key: "floorpass", label: "FloorPass", href: "https://floorpass.co" },

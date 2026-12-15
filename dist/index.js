@@ -1,12 +1,13 @@
 import {
   ecosystemLinks,
   footerStripModel,
+  normaliseBand,
   normaliseLang,
   parseKind,
   parseSheen,
   renderFooterStripHTML,
   renderFooterStripInner
-} from "./chunk-SE6RRDOW.js";
+} from "./chunk-HBCEFKG4.js";
 
 // src/retired-colours.ts
 var RETIRED_COLOURS = [
@@ -642,6 +643,7 @@ export {
   legacyColourMap,
   mix,
   neutralScale,
+  normaliseBand,
   normaliseLang,
   notForText,
   nuxtUiAppConfig,

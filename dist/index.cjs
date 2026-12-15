@@ -45,6 +45,7 @@ __export(src_exports, {
   legacyColourMap: () => legacyColourMap,
   mix: () => mix,
   neutralScale: () => neutralScale,
+  normaliseBand: () => normaliseBand,
   normaliseLang: () => normaliseLang,
   notForText: () => notForText,
   nuxtUiAppConfig: () => nuxtUiAppConfig,
@@ -573,6 +574,7 @@ function buttonClass({ size = "default", variant = "primary", shape = "pill", mo
 var ecosystem_default = [
   { key: "kult", label: "KULT", href: "https://kult.co.id" },
   { key: "kios", label: "Kultura Store", href: "https://kioskultura.com" },
+  { key: "grading", label: "Kultura Grading", href: "https://grade.kioskultura.com" },
   { key: "fangir", label: "FanGir", href: "https://fangir.com" },
   { key: "fancon", label: "FanCon", href: "https://fancon.id" },
   { key: "floorpass", label: "FloorPass", href: "https://floorpass.co" },
@@ -582,6 +584,9 @@ var ecosystem_default = [
 ];
 
 // src/footer-model.ts
+function normaliseBand(band) {
+  return band?.trim().toLowerCase() === "bone" ? "bone" : null;
+}
 var ecosystemLinks = ecosystem_default;
 var COPY = {
   id: { line: "Bagian dari ekosistem Kultura", navLabel: "Ekosistem Kultura" },
@@ -613,7 +618,8 @@ function renderFooterStripHTML(opts = {}) {
   const attrs = [
     `lang="${model.lang}"`,
     opts.current ? `current="${escapeHtml(opts.current)}"` : "",
-    model.entity ? `entity="${escapeHtml(model.entity)}"` : ""
+    model.entity ? `entity="${escapeHtml(model.entity)}"` : "",
+    normaliseBand(opts.band) ? `band="${normaliseBand(opts.band)}"` : ""
   ].filter(Boolean).join(" ");
   return `<k-footer-strip class="k-footer-strip" ${attrs}>${renderFooterStripInner(model)}</k-footer-strip>`;
 }
@@ -756,6 +762,7 @@ function renderCardViewerHTML(o) {
   legacyColourMap,
   mix,
   neutralScale,
+  normaliseBand,
   normaliseLang,
   notForText,
   nuxtUiAppConfig,

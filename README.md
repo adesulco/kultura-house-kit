@@ -129,7 +129,7 @@ export default defineAppConfig({ ui: { colors: { ...nuxtUiAppConfig.ui.colors, g
 
 nuxt-ui.css sets Nuxt UI's semantic variables (`--ui-primary` to action red, `--ui-text` to ink, `--ui-text-muted` to quiet ink, `--ui-bg`, `--ui-border` and the rest) to the kit tokens. It also sets `--ui-color-primary-*` and `--ui-color-neutral-*` to the kit scales, and `nuxtUiAppConfig` names them (`k-action`, `k-neutral`) for primary, neutral, secondary, error and info (Q-HK-5); success and warning keep Tailwind's green and amber scales. Errors use ink, never red, and a failed state is a text label in ink with no colour of its own (Q-HK-6). Pages are paper with white cards and a 4 px radius (Q-HK-7).
 
-PROVISIONAL marks a value that was not decided; its question is in `STATUS.md`. v0.2 ships none. Q-HK-9 (footer strip band) is open and ships no new value. Values settled after the direction doc carry "decided by" and the decision in `tokens.css`.
+PROVISIONAL marks a value that was not decided; its question is in `STATUS.md`. v0.2 ships none. Values settled after the direction doc carry "decided by" and the decision in `tokens.css`.
 
 ## Type scale
 
@@ -182,7 +182,11 @@ import { FooterStrip } from "@kultura/house-kit/react";
 
 Renders plain HTML on the server, so nothing shifts. Outside React use `<k-footer-strip current="gelar" entity="PT Kultura Digital Kreasi, Jakarta">` with the elements script, or `renderFooterStripHTML()` on the server. The big product wordmark above the link columns stays in each product's footer; the kit provides `.k-footer-wordmark`.
 
-The strip keeps the red band, signal red from v0.2 (Q-HK-9 asks whether it moves to bone), so all its text is large (19 px bold and up): white on signal red is 4.1:1, which passes only as large text. To line it up with a site's own container, set `--k-strip-max` (default 1280px) and `--k-strip-pad` (default 16px on phones, 32px from 640px) on any ancestor, for example `.k{--k-strip-max:var(--k-maxw);--k-strip-pad:var(--k-pad)}`.
+The default band is signal red from v0.2, so all its text is large (19 px bold and up): white on signal red is 4.1:1, which passes only as large text. To line it up with a site's own container, set `--k-strip-max` (default 1280px) and `--k-strip-pad` (default 16px on phones, 32px from 640px) on any ancestor, for example `.k{--k-strip-max:var(--k-maxw);--k-strip-pad:var(--k-pad)}`.
+
+**Bone band (store and grading).** By Ade's decision of 15 December 2026 (Q-HK-9), Kultura Store and Kultura Grading put the strip on bone `#EDE9DE` with ink `#151716` text (14.9:1). Set `band="bone"` on the strip (`<FooterStrip band="bone" />`, `renderFooterStripHTML({ band: "bone" })`), or `data-k-strip-band="bone"` on any ancestor such as `<html>`. Every other product keeps the signal red band; nothing changes unless a product opts in.
+
+**Products listed.** The strip links to nine products from `ecosystem.json`. Kultura Grading (key `grading`) was added in v0.2, right after Kultura Store, and links to `https://grade.kioskultura.com` for now; the link moves to `https://kioskultura.com/grading` when grading's pages move there. Products on v0.1.4 list eight products until they upgrade.
 
 ## Card viewer
 
